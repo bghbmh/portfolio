@@ -95,14 +95,14 @@ function ProofHero() {
 		<h2 className="proof" aria-label="잘 읽히는 화면을 만듭니다">
 			<span className="line" aria-hidden="true">
 				<span className="deleted">
-					예쁜
+					<Chars text="예쁜" />
 					<svg className="delete-mark" viewBox="0 0 230 120"><path pathLength="1" d="M2 66C50 56 118 62 176 52c30-5 44-34 24-40-20-5-26 26-6 46 9 9 20 13 32 12" /></svg>
 					<span className="inserted"><Chars text="잘 읽히는" /></span>
 					<svg className="insert-mark" viewBox="0 0 40 30"><path pathLength="1" d="M2 2 20 28 38 2" /></svg>
 				</span>
-				{' '}화면을
+				<Chars text="화면을" />
 			</span>
-			<span className="line" aria-hidden="true">만듭니다<i className="period"></i></span>
+			<span className="line" aria-hidden="true"><Chars text="만듭니다" /><i className="period"></i></span>
 		</h2>
 	);
 }

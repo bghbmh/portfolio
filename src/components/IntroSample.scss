@@ -82,13 +82,16 @@ $back: cubic-bezier(.34, 1.56, .64, 1);
 .proof {
 	padding-top: .5em;
 	font-size: min(18vw, 15vh);
-	letter-spacing: -.05em;
+
+	.char {
+		width: .78em;
+	}
 
 	@media (min-width: 768px) {
 		font-size: min(12.6vw, 20.5vh);
 
 		.line + .line {
-			padding-left: 2.02em;
+			padding-left: 1.96em;
 		}
 	}
 
@@ -99,7 +102,7 @@ $back: cubic-bezier(.34, 1.56, .64, 1);
 	.deleted {
 		position: relative;
 		display: inline-block;
-		margin-right: .26em;
+		margin-right: .4em;
 		animation: proof-fade .8s 1.5s both;
 	}
 
@@ -122,8 +125,8 @@ $back: cubic-bezier(.34, 1.56, .64, 1);
 	.delete-mark {
 		left: -.08em;
 		top: .06em;
-		width: 2.12em;
-		height: 1.1em;
+		width: 2em;
+		height: 1.04em;
 	}
 
 	.insert-mark {
@@ -147,7 +150,6 @@ $back: cubic-bezier(.34, 1.56, .64, 1);
 		font-size: .62em;
 		font-weight: 200;
 		line-height: 1;
-		letter-spacing: 0;
 
 		.char {
 			animation: hero-fade .35s calc(var(--order) * .13s + 2s) both;
