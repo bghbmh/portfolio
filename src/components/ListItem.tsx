@@ -3,17 +3,19 @@ import React, { useState, useEffect } from 'react';
 import Link from "next/link";
 import { ProjectDataType } from '@/types/project.data';
 import ImageComparison from './ImageComparison';
+import TypeTitle from './TypeTitle';
 import './ListItem.scss';
 
 import Modal from '@/components/Modal';
 
 interface Props {
 	item: ProjectDataType;
+	number: number; // 목록에서의 순서
 	isOpen: boolean;
 	onToggle: (id: string, el: HTMLElement) => void;
 }
 
-export default function ListItem({ item, isOpen, onToggle }: Props) {
+export default function ListItem({ item, number, isOpen, onToggle }: Props) {
 	const [modalType, setModalType] = useState<'mockup' | 'zoomIn' | null>(null);
 	const [expanded, setExpanded] = useState(true);
 	const [iframeLink, setIframeLink] = useState<string>('');
@@ -30,13 +32,16 @@ export default function ListItem({ item, isOpen, onToggle }: Props) {
 			<article className={`list-item ${isOpen ? 'is-open' : ''}`}>
 				<div className="list-item-label"><b data-type={item.category[0].type}>{item.category[0].name}</b><span>{item.category[1].name}</span></div>
 
+				<span className="list-item-number" aria-hidden="true">{String(number).padStart(2, '0')}</span>
+
 				<h3 className="list-item-title">
 					<button
 						type="button"
+						aria-label={item.title}
 						aria-expanded={isOpen}
 						aria-controls={`panel-${item.id}`}
 						onClick={(e) => onToggle(item.id, e.currentTarget)}
-					>{item.title}</button>
+					><TypeTitle text={item.title} /></button>
 				</h3>
 
 				<div className="list-item-tools">

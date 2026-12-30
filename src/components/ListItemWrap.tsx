@@ -42,8 +42,8 @@ export default function ListItemWrap({ projects }: props) {
 		<main className="list-item-wrap">
 			{
 				projects.length > 0 ? (
-					projects.map(item => (
-						<ListItem key={item.id} item={item} isOpen={openId === item.id} onToggle={handleToggle} />
+					projects.map((item, i) => (
+						<ListItem key={item.id} item={item} number={i + 1} isOpen={openId === item.id} onToggle={handleToggle} />
 					))
 				) : (
 					<div className="noitem">
