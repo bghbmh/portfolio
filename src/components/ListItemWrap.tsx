@@ -3,6 +3,7 @@ import { useLayoutEffect, useRef, useState } from 'react';
 import { ProjectDataType } from "@/types/project.data";
 
 import ListItem from '@/components/ListItem';
+import { moveTo } from '@/hooks/useInProjects';
 import './ListItemWrap.scss';
 
 interface props {
@@ -10,22 +11,31 @@ interface props {
 }
 
 
+/** 목록 시작점이 제자리(상단 메뉴 바로 아래)보다 얼마나 내려와 있는지 */
+function gapAboveList() {
+	const section = document.getElementById('projects');
+	if (!section) return 0;
+	return section.getBoundingClientRect().top - parseFloat(getComputedStyle(section).scrollMarginTop);
+}
+
 export default function ListItemWrap({ projects }: props) {
 	// 한 번에 하나만 펼침 (처음에는 첫 번째 프로젝트)
 	const [openId, setOpenId] = useState<string | null>(projects[0]?.id ?? null);
-	const anchor = useRef<{ el: HTMLElement, top: number } | null>(null);
+	const anchor = useRef<{ el: HTMLElement, top: number, inList: boolean } | null>(null);
 
 	const handleToggle = (id: string, el: HTMLElement) => {
-		anchor.current = { el, top: el.getBoundingClientRect().top };
+		anchor.current = { el, top: el.getBoundingClientRect().top, inList: gapAboveList() <= 1 };
 		setOpenId(prev => prev === id ? null : id);
 	};
 
 	// 위쪽 줄이 닫히며 높이가 줄어도, 누른 줄이 화면의 같은 자리에 있도록 보정
 	useLayoutEffect(() => {
 		if (!anchor.current) return;
-		const { el, top } = anchor.current;
+		const { el, top, inList } = anchor.current;
 		anchor.current = null;
 		window.scrollBy({ top: el.getBoundingClientRect().top - top, behavior: 'instant' });
+		// 목록을 보던 중이면 위쪽 첫 화면이 드러나지 않게
+		if (inList && gapAboveList() > 1) moveTo('projects', true);
 	}, [openId]);
 
 	return (
