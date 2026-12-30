@@ -157,27 +157,6 @@
 		}
 	}
 
-	@media(min-width: 1024px) {
-		body:has(.select-nav-list) &.is-scrolled {
-			.logo {
-				margin-top: -8em;
-			}
-		}
-
-
-	}
-
-	@media(min-width: 1560px) {
-		body:has(.select-nav-list) &.is-scrolled {
-			.logo {
-				margin-top: 0em;
-			}
-		}
-
-
-	}
-
-
 	@keyframes twinkle {
 		0% {
 			opacity: 0;
@@ -260,14 +239,18 @@ footer.common {
 
 
 
-// 프로젝트 목록 화면: 도트 무늬 없이 단색 배경
-body:has(.list-item-wrap),
-.common-container:has(.list-item-wrap) {
+// 프로젝트 목록: 도트 무늬 없이 단색 배경
+.projects {
+	min-height: 100vh;
+	scroll-margin-top: 74px; // 상단 메뉴에 가리지 않게
 	background-color: hsl(180, 6%, 90%);
-	background-image: none;
+
+	@media(min-width: 1024px) {
+		scroll-margin-top: 0;
+	}
 }
 
-body:has(.list-item-wrap) .common-header {
+.common-header.in-projects {
 	background-color: hsl(180, 6%, 90%);
 }
 

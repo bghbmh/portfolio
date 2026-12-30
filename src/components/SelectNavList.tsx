@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { MAIN_CATEGORY } from '@/types/config'; // 데이터 경로에 맞게 수정
+import { useInProjects, moveTo } from '@/hooks/useInProjects';
 import './SelectNavList.scss';
 
 interface Props {
@@ -14,13 +15,15 @@ interface Props {
 export default function SelectNavList({ selectedCategory, usedCategories }: Props) {
 	// '알 수 없음' 제외한 목록 생성
 	const categoryList = [{ name: 'all', type: 0 }, ...MAIN_CATEGORY.filter(cat => cat.type !== 6 && usedCategories.includes(cat.name))];
-	const [isScrolled, setIsScrolled] = useState(false);
+	const isStuck = useInProjects();
 
+	// 분류를 바꾸면 바뀐 목록의 처음부터 보이게
+	const prevCategory = useRef(selectedCategory);
 	useEffect(() => {
-		const handleScroll = () => setIsScrolled(window.scrollY > 300);
-		window.addEventListener('scroll', handleScroll);
-		return () => window.removeEventListener('scroll', handleScroll);
-	}, []);
+		if (prevCategory.current === selectedCategory) return;
+		prevCategory.current = selectedCategory;
+		moveTo('projects', true);
+	}, [selectedCategory]);
 
 	const [indicatorStyle, setIndicatorStyle] = useState({ left: 0 });
 	// 각 탭 버튼들을 참조하기 위한 Ref
@@ -45,7 +48,7 @@ export default function SelectNavList({ selectedCategory, usedCategories }: Prop
 	}, [selectedCategory]);
 
 	return (
-		<nav className={`select-nav-list ${isScrolled ? 'is-scrolled' : ''}`} ref={navRef}>
+		<nav className={`select-nav-list ${isStuck ? 'is-stuck' : ''}`} ref={navRef}>
 			{/* 움직이는 인디케이터 (붉은 점) */}
 			<div
 				className="moving-indicator"

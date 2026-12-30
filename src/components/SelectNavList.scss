@@ -134,44 +134,23 @@
 	}
 
 
+	// PC: 스크롤하면 상단 메뉴와 같은 줄, 로고 오른쪽에 고정
 	@media(min-width: 1024px) {
-		padding: 20px 32px 48px;
 		--p-bottom: 48px;
+		position: sticky;
+		z-index: 4;
+		width: max-content;
+		margin: 0;
+		padding: 20px 32px 48px;
+		transition: transform .5s cubic-bezier(.2, .8, .2, 1);
+		pointer-events: none;
 
-		&.is-scrolled {
-			position: fixed;
-			--p-bottom: 24px;
-			padding: 24px 32px;
-			width: auto;
-			top: -100px;
-			left: 0;
-			animation: slideDown 0.5s forwards;
-
-			z-index: 999;
-			max-width: 100%;
-			transition: left .5s;
-
+		.btn {
+			pointer-events: auto;
 		}
-	}
 
-	@media(min-width: 1550px) {
-
-		&.is-scrolled {
-			width: auto;
-			left: 140px;
-			padding-top: 20px;
-			transition: left .5s;
+		&.is-stuck {
+			transform: translateX(124px);
 		}
-	}
-}
-
-// 아래에서 위로 내려오는 애니메이션 정의
-@keyframes slideDown {
-	from {
-		top: -100px;
-	}
-
-	to {
-		top: 0;
 	}
 }

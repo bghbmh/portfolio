@@ -15,6 +15,13 @@ revalidate = 0: 캐시를 아예 보관하지 말라는 뜻입니다.
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
+const LAND_ON_PROJECTS = `(function () {
+	var nav = performance.getEntriesByType('navigation')[0];
+	if (nav && nav.type !== 'navigate') return;
+	if (new URLSearchParams(location.search).get('current') !== 'projects') return;
+	document.getElementById('projects').scrollIntoView({ block: 'start', behavior: 'instant' });
+})();`;
+
 export default async function Home({
 	searchParams,
 }: {
@@ -35,7 +42,6 @@ export default async function Home({
 		});
 
 	// URL 파라미터 읽기
-	const currentView = resolvedSearchParams.current;
 	const selectedCat = (resolvedSearchParams.category as string) || 'all';
 
 	// 필터링 로직 수정 (단일 값 비교로 성능/가독성 향상)
@@ -52,36 +58,33 @@ export default async function Home({
 
 	return (
 		<>
-			{currentView === 'projects' ? (
-				<>
-					<SelectNavList selectedCategory={selectedCat} usedCategories={usedCategories} />
-					{/* 필터링된 데이터를 넘겨줍니다 */}
-					<ListItemWrap key={selectedCat} projects={filteredProjects} />
-				</>
-			) : (
-				<>
+			<section className="hello">
+				<HelloEveryone />
+				<div className="contents-wrap">
+					<div className="job">
+						<p><small>UXUI</small> <strong>design</strong></p>
+						<span>+</span>
+						<p><small>UI</small> <strong>development</strong></p>
+					</div>
+					<div className="overview">
+						UX/UI 디자이너이자 웹 퍼블리셔로, 구조 설계와 반응형 UI, 접근성 개선에 강점을 갖고 있습니다. Figma, HTML/CSS, JavaScript를 주로 사용하며, 사용자 경험 중심의 문제 해결에 집중합니다.
+					</div>
+				</div>
 
-					<section className="hello">
-						<HelloEveryone />
-						<div className="contents-wrap">
-							<div className="job">
-								<p><small>UXUI</small> <strong>design</strong></p>
-								<span>+</span>
-								<p><small>UI</small> <strong>development</strong></p>
-							</div>
-							<div className="overview">
-								UX/UI 디자이너이자 웹 퍼블리셔로, 구조 설계와 반응형 UI, 접근성 개선에 강점을 갖고 있습니다. Figma, HTML/CSS, JavaScript를 주로 사용하며, 사용자 경험 중심의 문제 해결에 집중합니다.
-							</div>
-						</div>
+				<section className="bg text-animation">
+					<div className="textLoop"></div>
+				</section>
 
-						<section className="bg text-animation">
-							<div className="textLoop"></div>
-						</section>
+				<div className="mouse"></div>
+			</section>
 
-						<div className="mouse"></div>
-					</section>
-				</>
-			)}
+			<section id="projects" className="projects">
+				<SelectNavList selectedCategory={selectedCat} usedCategories={usedCategories} />
+				<ListItemWrap key={selectedCat} projects={filteredProjects} />
+			</section>
+
+			{/* ?current=projects 링크로 들어오면 첫 화면을 그리기 전에 목록 위치로 이동 (새로고침 · 뒤로가기는 보던 위치 유지) */}
+			<script dangerouslySetInnerHTML={{ __html: LAND_ON_PROJECTS }} />
 		</>
 	);
 }

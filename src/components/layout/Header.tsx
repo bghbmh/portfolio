@@ -1,6 +1,6 @@
 "use client";
 import React, { useState, useEffect } from 'react';
-import { useRouter, useSearchParams } from 'next/navigation'; // Next.js 라우팅 훅
+import { useInProjects, moveTo } from '@/hooks/useInProjects';
 import Modal from '@/components/Modal';
 import HelloEveryone from "@/components/HelloEveryone";
 
@@ -10,16 +10,23 @@ interface props {
 }
 
 export default function Header({ gnb }: props) {
-	const router = useRouter();
-	const searchParams = useSearchParams();
 
 	// 모달 제어를 위한 상태
 	const [modalType, setModalType] = useState<'profile' | 'contact' | null>(null);
 	const [isScrolled, setIsScrolled] = useState(false);
 
-	// 현재 선택된 메뉴 (URL 파라미터나 상태에 기반)
-	const currentParam = searchParams.get('current') || 'home';
-	const activeId = modalType || currentParam;
+	// 현재 선택된 메뉴 (모달 또는 보고 있는 위치에 기반)
+	const inProjects = useInProjects();
+	const activeId = modalType || (inProjects ? 'projects' : 'home');
+
+	// 한 페이지 안에서 이동하고, 주소도 그 위치에 맞게 바꿈 (선택한 분류는 유지)
+	const goTo = (target: 'top' | 'projects') => {
+		const url = new URL(window.location.href);
+		if (target === 'projects') url.searchParams.set('current', 'projects');
+		else url.searchParams.delete('current');
+		window.history.replaceState(null, '', url);
+		moveTo(target);
+	};
 
 	useEffect(() => {
 		const handleScroll = () => setIsScrolled(window.scrollY > 300);
@@ -38,17 +45,15 @@ export default function Header({ gnb }: props) {
 		if (menu.id === 'profile' || menu.id === 'contact') {
 			// 1. 모달 띄우기
 			setModalType(menu.id);
-		} else if (menu.url) {
-			// 2. 프로젝트 등 URL 파라미터 변경
-			router.push(menu.url);
-		} else if (menu.id === 'home') {
-			router.push('/');
+		} else if (menu.id === 'projects') {
+			// 2. 프로젝트 목록으로 이동
+			goTo('projects');
 		}
 	};
 
 	return (
 		<>
-			<header className={`common-header ${isScrolled ? 'is-scrolled' : ''}`}>
+			<header className={`common-header ${isScrolled ? 'is-scrolled' : ''} ${inProjects ? 'in-projects' : ''}`}>
 				<div className="logo">
 					<button
 						onClick={() => {
@@ -57,7 +62,7 @@ export default function Header({ gnb }: props) {
 									'event_label': '로고클릭'
 								});
 							}
-							router.push('/');
+							goTo('top');
 						}}
 						className={`btn ${activeId === 'home' ? 'current' : ''}`}
 					>
