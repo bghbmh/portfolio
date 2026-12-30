@@ -928,7 +928,12 @@
 			"before": [],
 			"after": []
 		},
-		"tools": [],
+		"tools": [
+			"html",
+			"css",
+			"javascript",
+			"Figma"
+		],
 		"extraInfo": [
 			{
 				"id": "3f5c1534-ba99-4172-b25b-e72bc52590ac",

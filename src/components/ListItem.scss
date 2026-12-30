@@ -428,6 +428,17 @@
 				align-self: start;
 				margin: 6px 20px 0 40px;
 			}
+
+			// 공개할 이미지가 없는 프로젝트: 오른쪽 칸에 설명
+			&.no-image {
+				grid-template-rows: auto 1fr;
+
+				.list-item-panel {
+					grid-column: 3;
+					grid-row: 1 / span 2;
+					margin: 4px 20px 0 40px;
+				}
+			}
 		}
 	}
 
