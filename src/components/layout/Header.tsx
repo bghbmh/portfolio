@@ -1,5 +1,5 @@
 "use client";
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { useInProjects, moveTo } from '@/hooks/useInProjects';
 import Modal from '@/components/Modal';
 import ContactCard from "@/components/ContactCard";
@@ -14,7 +14,6 @@ export default function Header({ gnb }: props) {
 
 	// 모달 제어를 위한 상태
 	const [modalType, setModalType] = useState<'profile' | 'contact' | null>(null);
-	const [isScrolled, setIsScrolled] = useState(false);
 
 	// 현재 선택된 메뉴 (모달 또는 보고 있는 위치에 기반)
 	const inProjects = useInProjects();
@@ -28,12 +27,6 @@ export default function Header({ gnb }: props) {
 		window.history.replaceState(null, '', url);
 		moveTo(target);
 	};
-
-	useEffect(() => {
-		const handleScroll = () => setIsScrolled(window.scrollY > 300);
-		window.addEventListener('scroll', handleScroll);
-		return () => window.removeEventListener('scroll', handleScroll);
-	}, []);
 
 	const handleMenuClick = (menu: any) => {
 		// 🚀 수정된 부분: 표준 gtag 방식으로 변경
@@ -54,7 +47,7 @@ export default function Header({ gnb }: props) {
 
 	return (
 		<>
-			<header className={`common-header ${isScrolled ? 'is-scrolled' : ''} ${inProjects ? 'in-projects' : ''}`}>
+			<header className="common-header">
 				<div className="logo">
 					<button
 						onClick={() => {
@@ -65,9 +58,10 @@ export default function Header({ gnb }: props) {
 							}
 							goTo('top');
 						}}
-						className={`btn ${activeId === 'home' ? 'current' : ''}`}
+						className="btn"
+						aria-label="Portfolio, 맨 위로"
 					>
-						<span className='option'>[ </span><b>Port<br />folio</b><span className='option'> ]</span>
+						<span>Port<br />folio</span>
 					</button>
 				</div>
 				<nav className="global-nav">
@@ -75,9 +69,10 @@ export default function Header({ gnb }: props) {
 						<button
 							key={menu.id}
 							className={`btn ${activeId === menu.id ? 'current' : ''}`}
+							aria-current={activeId === menu.id ? 'true' : undefined}
 							onClick={() => handleMenuClick(menu)}
 						>
-							<span className='option'>[ </span>{menu.name}<span className='option'> ]</span>
+							<span className="option" aria-hidden="true">[ </span>{menu.name}<span className="option" aria-hidden="true"> ]</span>
 						</button>
 					))}
 				</nav>
@@ -100,7 +95,9 @@ export default function Header({ gnb }: props) {
 								});
 							}
 						}}
-					/>
+					>
+						<div><dt>일하는 방식</dt><dd>프리랜서, 서울 · 경기</dd></div>
+					</ContactCard>
 				</Modal>
 			)}
 		</>

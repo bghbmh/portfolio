@@ -3,7 +3,7 @@
 import React, { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { MAIN_CATEGORY } from '@/types/config'; // 데이터 경로에 맞게 수정
-import { useInProjects, moveTo } from '@/hooks/useInProjects';
+import { moveTo } from '@/hooks/useInProjects';
 import './SelectNavList.scss';
 
 interface Props {
@@ -15,7 +15,6 @@ interface Props {
 export default function SelectNavList({ selectedCategory, counts }: Props) {
 	// '알 수 없음' 제외한 목록 생성
 	const categoryList = [{ name: 'all', type: 0 }, ...MAIN_CATEGORY.filter(cat => cat.type !== 6 && counts[cat.name])];
-	const isStuck = useInProjects();
 
 	// 분류를 바꾸면 바뀐 목록의 처음부터 보이게
 	const prevCategory = useRef(selectedCategory);
@@ -45,7 +44,7 @@ export default function SelectNavList({ selectedCategory, counts }: Props) {
 	}, [selectedCategory]);
 
 	return (
-		<nav className={`select-nav-list ${isStuck ? 'is-stuck' : ''}`} ref={navRef}>
+		<nav className="select-nav-list" ref={navRef}>
 			{/* 카테고리 반복 */}
 			{categoryList.map((cat) => (
 				<Link

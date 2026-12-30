@@ -6,174 +6,167 @@
 
 :root {
 	--hh: 430px; // 푸터 높이
+	--header: 64px; // 상단 메뉴 높이
 }
 
 @media(min-width: 768px) {
 	:root {
 		--hh: 380px;
+		--header: 72px;
 	}
 }
 
-.common-header {
-	position: sticky;
-	z-index: 3;
-	top: -8px;
-	transition: 1s;
-	display: flex;
-	align-items: center;
-	padding: 24px 8px 24px;
-	box-sizing: border-box;
-	background-color: transparent; // 처음엔 투명하게
-	font-size: 14px;
-
-	/* 임시 */
-	position: sticky;
-	z-index: 3;
-	top: -8px;
-	transition: all 1s;
-
-
-	&.is-scrolled {
-		background-color: hsl(0, 0%, 93%);
-		background-color: hsl(180 6% 90% / .9); // 짙은 줄 위에서도 메뉴가 읽히도록 불투명하게
-		// border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-
-		// 💡 핵심: 백드롭 필터
-		-webkit-backdrop-filter: blur(10px); // 사파리 브라우저 지원
-		backdrop-filter: blur(10px);
-		// 													
+@media(min-width: 1024px) {
+	:root {
+		--header: 84px;
 	}
+}
 
+// 상단 메뉴: 조판표의 맨 윗줄. 세로선이 아래 목록의 라벨 칸 · 도구 칸과 이어짐
+.common-header {
+	--line: hsl(214 33% 15% / .2);
+	--label: 48px;
+	--side: 16px;
 
-
-
+	position: sticky;
+	top: 0;
+	z-index: 3;
+	display: flex;
+	height: var(--header);
+	box-sizing: border-box;
+	border-bottom: 1px solid var(--line);
+	background-color: hsl(180, 6%, 90%);
 
 	.btn {
-		position: relative;
-		display: inline-flex;
-		padding: 0px;
-		color: var(--bs-body-color);
-		gap: 8px;
-		font-size: 1em;
-		font-weight: 800;
-		text-decoration: none;
-		border: 0px;
-		background-color: transparent;
+		display: flex;
+		align-items: center;
+		width: 100%;
+		height: 100%;
+		padding: 0;
+		border: 0;
+		border-radius: 0;
+		background: none;
+		color: hsl(214, 33%, 15%);
+		font-family: "Pretendard Variable", Pretendard, sans-serif;
+		font-size: 14px;
+		font-weight: 500;
+		line-height: 1.15;
 		cursor: pointer;
-		letter-spacing: 11%;
+		transition: font-weight .3s;
 
-		&::after {
-			position: absolute;
-			content: "";
-			display: inline-block;
-			width: 1px;
-			height: 1px;
-			background-color: var(--text-dark0);
-			border-radius: 100em;
-			margin-left: 4px;
-			top: calc(100% + 4px);
-			right: 0px;
-			opacity: 0;
-			transition: 1s;
-		}
-
-		.option {
-			font-size: calc(1em - 1px);
-			opacity: 0;
-			transition: opacity .5s;
+		* {
+			font-family: inherit;
 		}
 
 		&:hover {
-			.option {
-				animation: twinkle 1s 0s infinite alternate;
-			}
+			font-weight: 700;
 		}
 
-		&.current {
-			.option {
-				opacity: 1;
-				transition: opacity .2s;
-			}
-
-			&::after {
-				background-color: rgb(255, 121, 114);
-				width: 7px;
-				height: 7px;
-				transition: all .2s;
-				right: calc(50% - 3px);
-				opacity: 1;
-			}
+		&:focus-visible {
+			outline: 2px solid rgb(255, 121, 114);
+			outline-offset: -4px;
 		}
 	}
 
 	.logo {
-		display: inline-flex;
-		margin-right: auto;
-		gap: 8px;
-		margin-top: 0;
-		transition: margin-top .3s;
+		flex: none;
+		width: calc(var(--label) + 1px); // 오른쪽 선이 목록의 세로선과 겹치도록
+		box-sizing: border-box;
+		border-right: 1px solid var(--line);
 
 		.btn {
-			line-height: 1.2;
+			padding-left: var(--side);
+			font-size: 13px;
+			font-weight: 700;
 			text-align: left;
-			justify-content: left;
-			align-items: center;
-
-			br {
-				display: block;
-			}
 		}
 	}
 
 	.global-nav {
 		display: flex;
-		gap: 0px;
+		flex: 1;
+
+		.btn {
+			flex: 1 1 0;
+			justify-content: center;
+			white-space: nowrap;
+
+			&+.btn {
+				border-left: 1px solid var(--line);
+			}
+
+			// 지금 보고 있는 메뉴: 붉은 대괄호
+			&.current {
+				font-weight: 700;
+
+				.option {
+					opacity: 1;
+				}
+			}
+
+			&:not(.current):hover .option {
+				animation: twinkle 1s infinite alternate;
+			}
+		}
+
+		.option {
+			color: hsl(3, 65%, 48%);
+			font-weight: 400;
+			white-space: pre;
+			opacity: 0;
+			transition: opacity .3s;
+		}
 	}
 
-	@media(min-width: 768px) {
-		font-size: 16px;
-		padding: 36px 16px 24px;
+	@media (min-width: 768px) {
+		--label: 104px;
+		--side: 32px;
 
-		.logo {
+		.btn {
+			font-size: 16px;
+		}
 
-			.btn {
-				br {
-					display: none;
-				}
+		.logo .btn {
+			font-size: 14px;
+
+			br {
+				display: none;
 			}
 		}
 
 		.global-nav {
-			gap: 16px;
-		}
-
-		h1 {
-			opacity: 1;
-			font-size: 20px;
-			font-weight: 900;
-			left: 50%;
-			bottom: 24px;
-			transform: translateX(-50%);
+			flex: none;
+			width: 300px;
+			margin-left: auto;
+			border-left: 1px solid var(--line);
 		}
 	}
 
-	@keyframes twinkle {
-		0% {
-			opacity: 0;
+	// 목록의 도구 칸과 같은 너비 (248px + 오른쪽 여백 32px)
+	@media (min-width: 1024px) {
+		.global-nav {
+			width: 281px;
 		}
+	}
 
-		50% {
-			opacity: .5;
-		}
-
-		100% {
-			opacity: 0;
+	@media (prefers-reduced-motion: reduce) {
+		.btn,
+		.option {
+			animation: none !important;
+			transition: none;
 		}
 	}
 }
 
+@keyframes twinkle {
+	from {
+		opacity: 0;
+	}
 
-
+	to {
+		opacity: .6;
+	}
+}
 
 // 목록 아래에 고정되어 있다가, 끝까지 내리면 드러남
 footer.common {
@@ -241,16 +234,12 @@ footer.common {
 
 .projects {
 	min-height: 100vh;
-	scroll-margin-top: 74px; // 상단 메뉴에 가리지 않게
+	scroll-margin-top: var(--header); // 상단 메뉴에 가리지 않게
 
 	@media(min-width: 1024px) {
 		scroll-margin-top: 0;
 		border-top: 1px solid hsl(214 33% 15% / .2);
 	}
-}
-
-.common-header.in-projects {
-	background-color: hsl(180, 6%, 90%);
 }
 
 .common-container {

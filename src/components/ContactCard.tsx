@@ -9,7 +9,7 @@ const EMAIL = 'bakminhui0@gmail.com';
 interface ContactCardProps {
 	onMailClick: () => void;
 	dark?: boolean;       // 남색 바탕 (푸터)
-	children?: ReactNode; // 표 끝에 더할 칸
+	children?: ReactNode; // 이름 옆에 더할 칸
 }
 
 /** 연락처 창과 푸터 내용: 첫 화면의 조판처럼 메일 주소를 칸에 담아 보여 줌 */
@@ -43,7 +43,6 @@ export default function ContactCard({ onMailClick, dark = false, children }: Con
 
 			<dl className="info-spec">
 				<div><dt>이름</dt><dd>html + css + javascript + react = 박민희</dd></div>
-				<div><dt>배우는 중</dt><dd>{'{ typescript, nodejs }  ⊂  beginner'}</dd></div>
 				{children}
 			</dl>
 		</div>

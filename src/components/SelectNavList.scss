@@ -39,7 +39,7 @@
 			inset: 0;
 			background-color: rgb(255 121 114 / .2);
 			opacity: 0;
-			transition: opacity .3s, transform .5s cubic-bezier(.2, .8, .2, 1);
+			transition: opacity .3s;
 		}
 
 		&.active::before {
@@ -55,7 +55,6 @@
 			bottom: 0;
 			width: 1px;
 			background-color: var(--line);
-			transition: transform .5s cubic-bezier(.2, .8, .2, 1);
 		}
 
 		&:hover,
@@ -81,33 +80,21 @@
 		line-height: 1;
 	}
 
-	// PC: 목록의 제목 칸에서 시작하고, 스크롤하면 상단 메뉴와 같은 줄, 로고 오른쪽에 고정
+	// PC: 목록의 제목 칸에서 시작하고, 스크롤하면 그 자리 그대로 상단 메뉴 안에 고정
 	@media (min-width: 1024px) {
 		position: sticky;
 		top: 0;
 		z-index: 4;
 		width: max-content;
-		height: 84px;
+		height: var(--header);
 		margin-left: 104px;
 		border-top: 0;
-		border-left: 1px solid var(--line);
-		transition: transform .5s cubic-bezier(.2, .8, .2, 1), border-color .3s;
 		pointer-events: none;
 
 		.btn {
 			padding: 0 24px 0 12px;
 			font-size: 17px;
 			pointer-events: auto;
-		}
-
-		&.is-stuck {
-			border-color: transparent;
-			transform: translateX(40px);
-
-			.btn::before,
-			.btn::after {
-				transform: scaleY(.44);
-			}
 		}
 	}
 
