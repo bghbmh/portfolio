@@ -2,7 +2,8 @@ import fs from "fs/promises";
 import { DB_PATH } from '@/constants/paths';
 import { ProjectDataType } from "@/types/project.data";
 
-import IntroName from "@/components/IntroName";
+import "@/components/IntroName.scss";
+import IntroSample from "@/components/IntroSample";
 import SelectNavList from '@/components/SelectNavList';
 import ListItemWrap from '@/components/ListItemWrap';
 
@@ -59,7 +60,7 @@ export default async function Home({
 	return (
 		<>
 			<section className="intro">
-				<IntroName />
+				<IntroSample initial={String(resolvedSearchParams.intro ?? "1")} />
 				<div className="intro-text">
 					<p className="job">UXUI <strong>design</strong><span>/</span>UI <strong>development</strong></p>
 					<p className="overview">
