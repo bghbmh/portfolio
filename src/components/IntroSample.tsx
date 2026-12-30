@@ -3,78 +3,172 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import './IntroSample.scss';
 
-const PATHS = {
-	ㅂ: { w: 190, h: 190, d: 'M0 0h50v64h90V0h50v190H0V0Zm50 108v38h90v-38H50Z' },
-	ㅏ: { w: 100, h: 210, d: 'M0 0h50v80h50v50h-50v80H0V0Z' },
-	ㄱ: { w: 230, h: 120, d: 'M0 0h230v120h-50V50H0V0Z' },
-	ㅁ: { w: 190, h: 190, d: 'M0 0h190v190H0V0Zm50 50v90h90V50H50Z' },
-	ㅣ: { w: 50, h: 210, d: 'M0 0h50v210H0V0Z' },
-	ㄴ: { w: 230, h: 120, d: 'M0 0h50v70h180v50H0V0Z' },
-	ㅎ: { w: 190, h: 196, d: 'M0 0h190v44H0V0Zm95 56a70 70 0 1 1 0 140 70 70 0 0 1 0-140Zm0 44a26 26 0 1 0 0 52 26 26 0 0 0 0-52Z' },
-	ㅡ: { w: 220, h: 50, d: 'M0 0h220v50H0V0Z' },
-} as const;
-
-type Jamo = keyof typeof PATHS;
-
-/* 떠 있는 자모: 가운데 좌표, 크기, 기울기, 마우스를 따라가는 정도, 색 */
-const SHAPES: { jamo: Jamo; x: number; y: number; scale: number; tilt: number; depth: number; tone: 'dark' | 'mid' | 'pale' }[] = [
-	{ jamo: 'ㅂ', x: 150, y: 130, scale: .62, tilt: -14, depth: 34, tone: 'dark' },
-	{ jamo: 'ㅏ', x: 370, y: 80, scale: .5, tilt: 24, depth: -18, tone: 'mid' },
-	{ jamo: 'ㄱ', x: 530, y: 175, scale: .62, tilt: 0, depth: 26, tone: 'dark' },
-	{ jamo: 'ㅁ', x: 305, y: 335, scale: .72, tilt: 18, depth: -14, tone: 'pale' },
-	{ jamo: 'ㅣ', x: 85, y: 345, scale: .62, tilt: 62, depth: 40, tone: 'dark' },
-	{ jamo: 'ㄴ', x: 545, y: 335, scale: .6, tilt: -28, depth: -24, tone: 'mid' },
-	{ jamo: 'ㅎ', x: 470, y: 515, scale: .72, tilt: 12, depth: 30, tone: 'dark' },
-	{ jamo: 'ㅡ', x: 190, y: 540, scale: .6, tilt: -8, depth: -20, tone: 'pale' },
-];
-
-/* 이름을 풀어 쓴 줄: 왼쪽 위 좌표 */
-const LETTERS: [Jamo, number, number][] = [
-	['ㅂ', 0, 0], ['ㅏ', 280, 0], ['ㄱ', 470, 0], ['ㅁ', 790, 0], ['ㅣ', 1070, 0], ['ㄴ', 1210, 0], ['ㅎ', 1530, 62], ['ㅡ', 1810, 155], ['ㅣ', 2060, 0],
-];
-
 const TYPES = [
-	{ id: '1', label: '1 문장', lines: ['구조를 설계하고', '화면으로 완성합니다'] },
-	{ id: '2', label: '2 자모 조형', lines: ['디자인과', '퍼블리싱 사이'] },
-	{ id: '3', label: '1 + 2', lines: ['구조를 설계하고', '화면으로 완성합니다'] },
+	{ id: '1', label: '굵기', Hero: WeightHero },
+	{ id: '2', label: '교정', Hero: ProofHero },
+	{ id: '3', label: '조판', Hero: SpecHero },
+	{ id: '4', label: '세로쓰기', Hero: VerticalHero },
 ];
 
-function SpelledName() {
+const order = (n: number) => ({ '--order': n }) as CSSProperties;
+
+/** 글자를 한 자씩 나눔 (띄어쓰기는 .space) */
+function Chars({ text, start = 0 }: { text: string; start?: number }) {
+	return [...text].map((char, i) => (
+		<span key={i} className={char === ' ' ? 'char space' : 'char'} style={order(start + i)}>{char === ' ' ? '\u00a0' : char}</span>
+	));
+}
+
+const canMove = () => window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
+
+/** 1. 굵기: 가장 얇은 글자가 마우스 가까이에서만 굵어짐. 마우스가 없으면 굵은 부분이 천천히 지나감 */
+function WeightHero() {
+	const ref = useRef<HTMLHeadingElement>(null);
+
+	useEffect(() => {
+		const root = ref.current;
+		if (!root) return;
+		const chars = [...root.querySelectorAll<HTMLElement>('.char:not(.space)')];
+		if (!canMove()) return;
+
+		const weights = chars.map(() => 45);
+		let pointer: { x: number; y: number } | null = null;
+		let frame = 0;
+		let visible = true;
+		const started = performance.now();
+
+		const draw = (now: number) => {
+			const size = parseFloat(getComputedStyle(root).fontSize);
+			const centers = chars.map(char => {
+				const box = char.getBoundingClientRect();
+				return [box.left + box.width / 2, box.top + box.height / 2];
+			});
+			// 마우스가 없을 때: 굵은 부분이 첫 글자에서 끝 글자로 지나감
+			const step = ((now - started) / 420) % (chars.length + 8) - 2;
+
+			chars.forEach((char, i) => {
+				const distance = pointer
+					? Math.hypot(centers[i][0] - pointer.x, centers[i][1] - pointer.y) / size
+					: Math.abs(i - step) * .8;
+				const target = 45 + 755 * Math.exp(-(distance * distance) / 1.1);
+				weights[i] += (target - weights[i]) * .09;
+				char.style.fontWeight = String(Math.round(weights[i]));
+			});
+			frame = requestAnimationFrame(draw);
+		};
+
+		const observer = new IntersectionObserver(([entry]) => {
+			if (entry.isIntersecting === visible && frame) return;
+			visible = entry.isIntersecting;
+			cancelAnimationFrame(frame);
+			if (visible) frame = requestAnimationFrame(draw);
+		});
+		observer.observe(root);
+
+		const area = root.closest('section')!;
+		const handleMove = (e: PointerEvent) => {
+			if (e.pointerType === 'mouse') pointer = { x: e.clientX, y: e.clientY };
+		};
+		const handleLeave = () => { pointer = null; };
+		area.addEventListener('pointermove', handleMove);
+		area.addEventListener('pointerleave', handleLeave);
+		return () => {
+			cancelAnimationFrame(frame);
+			observer.disconnect();
+			area.removeEventListener('pointermove', handleMove);
+			area.removeEventListener('pointerleave', handleLeave);
+		};
+	}, []);
+
 	return (
-		<svg className="spelled-name" viewBox="0 0 2110 260" role="img" aria-label="박민희">
-			{LETTERS.map(([jamo, x, y], i) => (
-				<g key={i} transform={`translate(${x} ${y})`}>
-					<path style={{ '--order': i } as CSSProperties} d={PATHS[jamo].d} fillRule="evenodd" />
-				</g>
-			))}
-			<circle cx="1625" cy="25" r="25" />
-		</svg>
+		<h2 className="weight" aria-label="잘 읽히는 화면을 만듭니다" ref={ref}>
+			<span className="line" aria-hidden="true"><Chars text="잘 읽히는" /></span>
+			<span className="line" aria-hidden="true"><Chars text="화면을" start={5} /></span>
+			<span className="line" aria-hidden="true"><Chars text="만듭니다" start={8} /><i className="period"></i></span>
+		</h2>
 	);
 }
 
-function Shapes() {
+/** 2. 교정: 초고의 낱말을 지우고 고쳐 씀 */
+function ProofHero() {
 	return (
-		<svg className="shapes" viewBox="0 0 640 640" aria-hidden="true">
-			{SHAPES.map(({ jamo, x, y, scale, tilt, depth, tone }, i) => (
-				<g key={jamo} transform={`translate(${x} ${y})`}>
-					<g className="depth" style={{ '--depth': depth, '--order': i } as CSSProperties}>
-						<g className="enter">
-							<g className="float">
-								<path
-									className={tone}
-									transform={`rotate(${tilt}) scale(${scale}) translate(${-PATHS[jamo].w / 2} ${-PATHS[jamo].h / 2})`}
-									d={PATHS[jamo].d}
-									fillRule="evenodd"
-								/>
-							</g>
-						</g>
-					</g>
-				</g>
-			))}
-			<g className="depth" style={{ '--depth': 60, '--order': 9 } as CSSProperties}>
-				<circle cx="298" cy="196" r="23" />
-			</g>
-		</svg>
+		<h2 className="proof" aria-label="잘 읽히는 화면을 만듭니다">
+			<span className="line" aria-hidden="true">
+				<span className="deleted">
+					예쁜
+					<svg className="delete-mark" viewBox="0 0 230 120"><path pathLength="1" d="M2 66C50 56 118 62 176 52c30-5 44-34 24-40-20-5-26 26-6 46 9 9 20 13 32 12" /></svg>
+					<span className="inserted"><Chars text="잘 읽히는" /></span>
+					<svg className="insert-mark" viewBox="0 0 40 30"><path pathLength="1" d="M2 2 20 28 38 2" /></svg>
+				</span>
+				{' '}화면을
+			</span>
+			<span className="line" aria-hidden="true">만듭니다<i className="period"></i></span>
+		</h2>
+	);
+}
+
+/** 3. 조판: 굵고 벌어진 글자가 값에 맞춰 정리되고, 안내선과 값이 그대로 보임 */
+function SpecHero() {
+	const ref = useRef<HTMLDivElement>(null);
+	const [spec, setSpec] = useState({ weight: 45, track: -.05 });
+
+	useEffect(() => {
+		if (!canMove()) return;
+		let frame = 0;
+		const started = performance.now();
+		const draw = (now: number) => {
+			const t = Math.min(Math.max((now - started - 500) / 2200, 0), 1);
+			const ease = t < .5 ? 8 * t ** 4 : 1 - (-2 * t + 2) ** 4 / 2;
+			setSpec({ weight: Math.round(900 - 855 * ease), track: Math.round((.06 - .11 * ease) * 1000) / 1000 });
+			if (t < 1) frame = requestAnimationFrame(draw);
+		};
+		frame = requestAnimationFrame(draw);
+
+		// 마우스를 따라다니는 기준선
+		const root = ref.current!;
+		const area = root.closest('section')!;
+		const handleMove = (e: PointerEvent) => {
+			if (e.pointerType !== 'mouse') return;
+			const box = root.getBoundingClientRect();
+			root.style.setProperty('--px', `${e.clientX - box.left}px`);
+			root.style.setProperty('--py', `${e.clientY - box.top}px`);
+			root.classList.add('is-pointing');
+		};
+		const handleLeave = () => root.classList.remove('is-pointing');
+		area.addEventListener('pointermove', handleMove);
+		area.addEventListener('pointerleave', handleLeave);
+		return () => {
+			cancelAnimationFrame(frame);
+			area.removeEventListener('pointermove', handleMove);
+			area.removeEventListener('pointerleave', handleLeave);
+		};
+	}, []);
+
+	return (
+		<div className="spec" ref={ref} style={{ '--weight': spec.weight, '--track': `${spec.track}em` } as CSSProperties}>
+			<h2 aria-label="잘 읽히는 화면을 만듭니다">
+				<span className="line" aria-hidden="true"><Chars text="잘 읽히는" /></span>
+				<span className="line" aria-hidden="true"><Chars text="화면을 만듭니다" /></span>
+			</h2>
+			<dl aria-hidden="true">
+				<div><dt>font-weight</dt><dd>{spec.weight}</dd></div>
+				<div><dt>letter-spacing</dt><dd>{spec.track.toFixed(3)}em</dd></div>
+				<div><dt>line-height</dt><dd>1.2</dd></div>
+			</dl>
+			<i className="cross-x"></i>
+			<i className="cross-y"></i>
+		</div>
+	);
+}
+
+/** 4. 세로쓰기: 책장처럼 오른쪽에서 왼쪽으로 */
+function VerticalHero() {
+	return (
+		<h2 className="vertical" aria-label="잘 읽히는 화면을 만듭니다">
+			<span className="line" aria-hidden="true"><Chars text="잘 읽히는" /></span>
+			<span className="line" aria-hidden="true"><Chars text="화면을" start={6} /></span>
+			<span className="line" aria-hidden="true"><Chars text="만듭니다" start={10} /><i className="period"></i></span>
+		</h2>
 	);
 }
 
@@ -82,23 +176,7 @@ function Shapes() {
 export default function IntroSample({ initial }: { initial: string }) {
 	const [type, setType] = useState(TYPES.some(t => t.id === initial) ? initial : '1');
 	const [replay, setReplay] = useState(0);
-	const rootRef = useRef<HTMLDivElement>(null);
-	const { lines } = TYPES.find(t => t.id === type)!;
-
-	// 마우스 위치에 따라 조각이 조금씩 다르게 움직임
-	useEffect(() => {
-		const root = rootRef.current;
-		const area = root?.closest('section');
-		if (!root || !area) return;
-		if (!window.matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) return;
-
-		const handleMove = (e: PointerEvent) => {
-			root.style.setProperty('--mx', String(e.clientX / window.innerWidth - .5));
-			root.style.setProperty('--my', String(e.clientY / window.innerHeight - .5));
-		};
-		area.addEventListener('pointermove', handleMove);
-		return () => area.removeEventListener('pointermove', handleMove);
-	}, []);
+	const { Hero } = TYPES.find(t => t.id === type)!;
 
 	const select = (id: string) => {
 		setType(id);
@@ -111,23 +189,8 @@ export default function IntroSample({ initial }: { initial: string }) {
 
 	return (
 		<>
-			<div className={`intro-hero type-${type}`} ref={rootRef}>
-				<div className="hero-inner" key={`${type}-${replay}`}>
-					<div className="hero-copy">
-						{type === '1' && <SpelledName />}
-						<h2 className="sentence" aria-label={lines.join(' ')}>
-							{lines.map((line, i) => (
-								<span className="line" key={line} aria-hidden="true">
-									<span style={{ '--order': i } as CSSProperties}>
-										{line}
-										{type !== '2' && i === lines.length - 1 && <i className="period"></i>}
-									</span>
-								</span>
-							))}
-						</h2>
-					</div>
-					{type !== '1' && <Shapes />}
-				</div>
+			<div className={`intro-hero type-${type}`}>
+				<Hero key={`${type}-${replay}`} />
 			</div>
 
 			<div className="sample-switch" role="group" aria-label="첫 화면 시안 바꾸기">
