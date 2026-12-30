@@ -1,7 +1,6 @@
-// 분류 메뉴: 조판표의 첫 줄. 칸마다 왼쪽 위에 프로젝트 수
+// 분류 메뉴: 조판표의 첫 줄. 이름 옆 숫자는 프로젝트 수
 .select-nav-list {
 	--line: hsl(214 33% 15% / .2);
-	--first: 16px; // 첫 칸 글자의 왼쪽 여백
 
 	position: relative;
 	display: flex;
@@ -14,25 +13,14 @@
 		display: none;
 	}
 
-	// 선택한 분류로 움직이는 붉은 점
-	.moving-indicator {
-		position: absolute;
-		top: calc(50% + 17px);
-		width: 7px;
-		height: 7px;
-		border-radius: 50%;
-		background-color: rgb(255, 121, 114);
-		transform: translateX(-50%);
-		transition: left .4s cubic-bezier(.25, 1, .5, 1);
-		pointer-events: none;
-	}
-
 	.btn {
 		position: relative;
+		isolation: isolate;
 		display: inline-flex;
 		flex: none;
 		align-items: center;
-		padding: 6px 28px 0 10px;
+		gap: 6px;
+		padding: 0 18px;
 		border: 0;
 		border-radius: 0;
 		color: hsl(214, 13%, 34%);
@@ -42,6 +30,21 @@
 		text-decoration: none;
 		cursor: pointer;
 		transition: color .3s;
+
+		// 선택한 칸: 조판의 띄어쓰기 칸과 같은 색
+		&::before {
+			content: "";
+			position: absolute;
+			z-index: -1;
+			inset: 0;
+			background-color: rgb(255 121 114 / .2);
+			opacity: 0;
+			transition: opacity .3s, transform .5s cubic-bezier(.2, .8, .2, 1);
+		}
+
+		&.active::before {
+			opacity: 1;
+		}
 
 		// 칸 사이의 선
 		&::after {
@@ -53,10 +56,6 @@
 			width: 1px;
 			background-color: var(--line);
 			transition: transform .5s cubic-bezier(.2, .8, .2, 1);
-		}
-
-		&:first-of-type {
-			padding-left: var(--first);
 		}
 
 		&:hover,
@@ -75,25 +74,15 @@
 	}
 
 	small {
-		position: absolute;
-		left: 10px;
-		top: 8px;
 		color: hsl(3, 65%, 48%);
 		font-size: 12px;
 		font-weight: 400;
 		font-variant-numeric: tabular-nums;
 		line-height: 1;
-		transition: opacity .3s;
-	}
-
-	.btn:first-of-type small {
-		left: var(--first);
 	}
 
 	// PC: 목록의 제목 칸에서 시작하고, 스크롤하면 상단 메뉴와 같은 줄, 로고 오른쪽에 고정
 	@media (min-width: 1024px) {
-		--first: 12px;
-
 		position: sticky;
 		top: 0;
 		z-index: 4;
@@ -106,34 +95,26 @@
 		pointer-events: none;
 
 		.btn {
-			padding: 0 44px 0 12px;
+			padding: 0 24px 0 12px;
 			font-size: 17px;
 			pointer-events: auto;
-		}
-
-		small {
-			left: 12px;
-			top: 11px;
 		}
 
 		&.is-stuck {
 			border-color: transparent;
 			transform: translateX(40px);
 
+			.btn::before,
 			.btn::after {
-				transform: scaleY(.2);
-			}
-
-			small {
-				opacity: 0;
+				transform: scaleY(.44);
 			}
 		}
 	}
 
 	@media (prefers-reduced-motion: reduce) {
 		&,
-		.btn::after,
-		.moving-indicator {
+		.btn::before,
+		.btn::after {
 			transition: none;
 		}
 	}
