@@ -1,6 +1,5 @@
 .list-item {
 	--ink: hsl(214, 33%, 15%);
-	--paper: hsl(180, 6%, 90%);
 	--sub: hsl(214, 13%, 38%);
 	--value: hsl(3, 65%, 48%);
 	--line: hsl(214 33% 15% / .2);
@@ -40,49 +39,38 @@
 		line-height: 1;
 	}
 
-	// 분류 라벨: 세로로 눕힌 디자인 요소
+	// 분류 라벨: 세로로 눕힌 글자. 분류 — 작업 종류
 	.list-item-label {
 		display: inline-flex;
 		flex-direction: row-reverse;
 		align-items: center;
-		gap: 6px;
+		gap: 8px;
 		width: max-content;
+		height: max-content;
 		writing-mode: vertical-rl;
 		text-orientation: sideways;
 		transform: rotate(180deg);
+		color: var(--sub);
 		font-size: 13px;
 		line-height: 1;
 
 		b {
-			padding: 6px 3px;
-			border-radius: 10em;
-			border: 1px solid var(--pill);
-			background-color: var(--pill);
-			color: var(--color);
-			font-size: 12px;
-			font-weight: 400;
+			color: var(--value);
+			font-weight: 600;
+		}
 
-			// 남색과 붉은색을 채움 · 테두리로 나눠 분류를 구분
-			--color: var(--paper);
-			--pill: var(--ink);
+		// 두 글자 사이의 가는 선
+		&::after {
+			content: "";
+			order: 1;
+			width: 1px;
+			height: 14px;
+			background-color: currentColor;
+			opacity: .4;
+		}
 
-			// 웹
-			&[data-type="1"] {
-				--pill: var(--value);
-			}
-
-			// 인쇄
-			&[data-type="2"] {
-				--color: var(--ink);
-				background-color: transparent;
-			}
-
-			// 콘텐츠
-			&[data-type="3"] {
-				--color: var(--value);
-				--pill: var(--value);
-				background-color: transparent;
-			}
+		span {
+			order: 2;
 		}
 	}
 
@@ -167,7 +155,6 @@
 	// 펼친 줄
 	&.is-open {
 		--ink: #fff;
-		--paper: hsl(214, 33%, 15%);
 		--sub: hsl(212, 24%, 72%);
 		--value: hsl(4, 100%, 78%);
 		--line: hsl(0 0% 100% / .16);

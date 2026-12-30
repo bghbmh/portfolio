@@ -24,7 +24,7 @@ export default function ProfileCard() {
 
 			<dl className="info-spec">
 				<div><dt>하는 일</dt><dd>UXUI 디자인, 웹 퍼블리싱</dd></div>
-				<div><dt>도구</dt><dd>Figma, HTML, CSS, JavaScript, React, Next.js</dd></div>
+				<div><dt>도구</dt><dd>Figma, HTML, CSS, JavaScript, React</dd></div>
 				<div><dt>걸어온 길</dt><dd>출판 편집 8년, 웹디자인과 퍼블리싱 8년</dd></div>
 			</dl>
 		</div>

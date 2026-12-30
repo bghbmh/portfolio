@@ -1,156 +1,140 @@
+// 분류 메뉴: 조판표의 첫 줄. 칸마다 왼쪽 위에 프로젝트 수
 .select-nav-list {
-	display: flex;
-	align-items: center;
-	width: 100%;
-	max-width: none;
-	--p-bottom: 24px;
-	padding: var(--p-bottom) 16px;
-	margin: 0 auto;
-	font-size: 18px; // 기존 16px에서 2px 키움
-	overflow-x: auto;
-	scrollbar-width: none;
+	--line: hsl(214 33% 15% / .2);
+	--first: 16px; // 첫 칸 글자의 왼쪽 여백
 
 	position: relative;
-	top: 0;
-
-
+	display: flex;
+	height: 68px;
+	overflow-x: auto;
+	border-top: 1px solid var(--line);
+	scrollbar-width: none;
 
 	&::-webkit-scrollbar {
 		display: none;
 	}
 
-
-
+	// 선택한 분류로 움직이는 붉은 점
 	.moving-indicator {
 		position: absolute;
-
-
-		display: block;
-		width: 7px; // 폰트 크기에 맞춰 소폭 키움
+		top: calc(50% + 17px);
+		width: 7px;
 		height: 7px;
-		background-color: rgb(255, 121, 114); // GNB와 동일한 붉은 점
 		border-radius: 50%;
-		border-color: transparent;
-		padding: 0;
-		bottom: var(--p-bottom);
-		left: 0;
-		opacity: 1;
-		pointer-events: none;
-		transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+		background-color: rgb(255, 121, 114);
 		transform: translateX(-50%);
+		transition: left .4s cubic-bezier(.25, 1, .5, 1);
+		pointer-events: none;
 	}
 
 	.btn {
-		flex: none;
 		position: relative;
 		display: inline-flex;
-		justify-content: center;
+		flex: none;
 		align-items: center;
-		position: relative;
-		cursor: pointer;
-		transition: all 0.3s;
+		padding: 6px 28px 0 10px;
+		border: 0;
+		border-radius: 0;
+		color: hsl(214, 13%, 34%);
+		font-size: 16px;
 		font-weight: 400;
-		color: #666;
-		padding: .375em 1.8em;
+		line-height: 1;
 		text-decoration: none;
+		cursor: pointer;
+		transition: color .3s;
 
-		// 메뉴 사이의 슬래시 (기본 상태)
-		&::after,
-		&::before {
-			content: '/';
-			position: absolute;
-			display: block;
-			width: 1em;
-			font-weight: 200; // 기본은 얇게
-			line-height: 1;
-			color: #222;
-			top: 50%;
-			transform: translateY(-50%);
-			transition: all 0.3s;
-		}
-
-		&::before {
-			left: 0;
-			transform: translate(-50%, -50%);
-		}
-
-		&+.btn::before {
-			left: 0;
-			transform: translate(-60%, -50%);
-		}
-
+		// 칸 사이의 선
 		&::after {
-			right: 0;
-			transform: translate(50%, -50%);
-		}
-
-
-		input {
+			content: "";
 			position: absolute;
-			appearance: none;
-			width: 0;
-			height: 0;
-			opacity: 0;
-			margin: 0;
-			bottom: -2px;
-			left: 100%;
-			transform: translate(-50%, -50%);
-			padding: 0;
-			border-color: transparent;
-			transition: all .2s;
-
-			display: none;
+			right: 0;
+			top: 0;
+			bottom: 0;
+			width: 1px;
+			background-color: var(--line);
+			transition: transform .5s cubic-bezier(.2, .8, .2, 1);
 		}
 
-		// 선택되었을 때 스타일
+		&:first-of-type {
+			padding-left: var(--first);
+		}
+
+		&:hover,
 		&.active {
-			color: #222;
-			font-weight: 800;
+			color: hsl(214, 33%, 15%);
+		}
 
-			// 선택된 메뉴의 '뒤' 슬래시 두껍게
-			&::after,
-			&::before {
-				font-weight: 900;
-				color: #222;
-				opacity: 1;
-			}
+		&.active {
+			font-weight: 700;
+		}
 
-
-			// 글자 바로 앞 동그란 인디케이터
-			// input {
-			// 	appearance: none;
-			// 	display: block;
-			// 	width: 7px; // 폰트 크기에 맞춰 소폭 키움
-			// 	height: 7px;
-			// 	background-color: rgb(255, 121, 114); // GNB와 동일한 붉은 점
-			// 	border-radius: 50%;
-			// 	border-color: transparent;
-			// 	padding: 0;
-			// 	left: 50%;
-			// 	opacity: 1;
-			// 	transition: all .5s;
-			// }
+		&:focus-visible {
+			outline: 2px solid rgb(255, 121, 114);
+			outline-offset: -4px;
 		}
 	}
 
+	small {
+		position: absolute;
+		left: 10px;
+		top: 8px;
+		color: hsl(3, 65%, 48%);
+		font-size: 12px;
+		font-weight: 400;
+		font-variant-numeric: tabular-nums;
+		line-height: 1;
+		transition: opacity .3s;
+	}
 
-	// PC: 스크롤하면 상단 메뉴와 같은 줄, 로고 오른쪽에 고정
-	@media(min-width: 1024px) {
-		--p-bottom: 48px;
+	.btn:first-of-type small {
+		left: var(--first);
+	}
+
+	// PC: 목록의 제목 칸에서 시작하고, 스크롤하면 상단 메뉴와 같은 줄, 로고 오른쪽에 고정
+	@media (min-width: 1024px) {
+		--first: 12px;
+
 		position: sticky;
+		top: 0;
 		z-index: 4;
 		width: max-content;
-		margin: 0;
-		padding: 20px 32px 48px;
-		transition: transform .5s cubic-bezier(.2, .8, .2, 1);
+		height: 84px;
+		margin-left: 104px;
+		border-top: 0;
+		border-left: 1px solid var(--line);
+		transition: transform .5s cubic-bezier(.2, .8, .2, 1), border-color .3s;
 		pointer-events: none;
 
 		.btn {
+			padding: 0 44px 0 12px;
+			font-size: 17px;
 			pointer-events: auto;
 		}
 
+		small {
+			left: 12px;
+			top: 11px;
+		}
+
 		&.is-stuck {
-			transform: translateX(124px);
+			border-color: transparent;
+			transform: translateX(40px);
+
+			.btn::after {
+				transform: scaleY(.2);
+			}
+
+			small {
+				opacity: 0;
+			}
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		&,
+		.btn::after,
+		.moving-indicator {
+			transition: none;
 		}
 	}
 }

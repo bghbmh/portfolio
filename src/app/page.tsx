@@ -48,8 +48,11 @@ export default async function Home({
 	const turnSeconds = Number(resolvedSearchParams.turn) || undefined;
 
 	// 필터링 로직 수정 (단일 값 비교로 성능/가독성 향상)
-	// 프로젝트가 있는 카테고리만 메뉴에 표시
-	const usedCategories = [...new Set(list.flatMap(item => item.category.map(cat => cat.name)))];
+	// 분류별 프로젝트 수 (프로젝트가 있는 분류만 메뉴에 표시)
+	const categoryCounts: Record<string, number> = { all: list.length };
+	list.forEach(item => new Set(item.category.map(cat => cat.name)).forEach(name => {
+		categoryCounts[name] = (categoryCounts[name] ?? 0) + 1;
+	}));
 
 	const filteredProjects = list.filter((item) => {
 		if (selectedCat === 'all') return true;
@@ -73,7 +76,7 @@ export default async function Home({
 			</section>
 
 			<section id="projects" className="projects">
-				<SelectNavList selectedCategory={selectedCat} usedCategories={usedCategories} />
+				<SelectNavList selectedCategory={selectedCat} counts={categoryCounts} />
 				<ListItemWrap key={selectedCat} projects={filteredProjects} />
 			</section>
 

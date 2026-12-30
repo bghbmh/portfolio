@@ -7,14 +7,14 @@ import { useInProjects, moveTo } from '@/hooks/useInProjects';
 import './SelectNavList.scss';
 
 interface Props {
-	usedCategories: string[]; // 프로젝트가 있는 카테고리 이름
+	counts: Record<string, number>; // 분류별 프로젝트 수
 	selectedCategory: string; // ['all'] 또는 ['웹', 'UI'] 형태
 	//onCategoryChange: (newList: string[]) => void;
 }
 
-export default function SelectNavList({ selectedCategory, usedCategories }: Props) {
+export default function SelectNavList({ selectedCategory, counts }: Props) {
 	// '알 수 없음' 제외한 목록 생성
-	const categoryList = [{ name: 'all', type: 0 }, ...MAIN_CATEGORY.filter(cat => cat.type !== 6 && usedCategories.includes(cat.name))];
+	const categoryList = [{ name: 'all', type: 0 }, ...MAIN_CATEGORY.filter(cat => cat.type !== 6 && counts[cat.name])];
 	const isStuck = useInProjects();
 
 	// 분류를 바꾸면 바뀐 목록의 처음부터 보이게
@@ -34,7 +34,9 @@ export default function SelectNavList({ selectedCategory, usedCategories }: Prop
 
 		if (activeTab && navRef.current) {
 			const { offsetLeft, offsetWidth } = activeTab;
-			setIndicatorStyle({ left: offsetLeft + offsetWidth / 2 });
+			// 칸이 아니라 글자의 가운데
+			const { paddingLeft, paddingRight } = getComputedStyle(activeTab);
+			setIndicatorStyle({ left: offsetLeft + (parseFloat(paddingLeft) + offsetWidth - parseFloat(paddingRight)) / 2 });
 
 			// 2. 모바일 중앙 스크롤 로직
 			const navContainer = navRef.current;
@@ -68,6 +70,7 @@ export default function SelectNavList({ selectedCategory, usedCategories }: Prop
 					className={`btn ${selectedCategory === cat.name ? 'active' : ''}`}
 					scroll={false}
 				>
+					<small>{counts[cat.name]}</small>
 					{cat.name === 'all' ? '모두보기' : cat.name}
 				</Link>
 			))}

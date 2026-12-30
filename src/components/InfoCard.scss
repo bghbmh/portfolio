@@ -32,23 +32,34 @@
 		display: inline-flex;
 		flex-direction: row-reverse;
 		align-items: center;
-		gap: 6px;
+		gap: 8px;
 		width: max-content;
 		height: max-content;
-		margin: 76px 0 0 12px;
+		margin: 76px 0 0 15px;
 		writing-mode: vertical-rl;
 		text-orientation: sideways;
 		transform: rotate(180deg);
+		color: hsl(214, 13%, 34%);
 		font-size: 13px;
 		line-height: 1;
 
 		b {
-			padding: 6px 3px;
-			border-radius: 10em;
-			background-color: var(--value);
-			color: var(--paper);
-			font-size: 12px;
-			font-weight: 400;
+			color: var(--value);
+			font-weight: 600;
+		}
+
+		// 두 글자 사이의 가는 선
+		&::after {
+			content: "";
+			order: 1;
+			width: 1px;
+			height: 14px;
+			background-color: currentColor;
+			opacity: .4;
+		}
+
+		span {
+			order: 2;
 		}
 	}
 
@@ -123,7 +134,7 @@
 		--indent: 20px;
 
 		.info-label {
-			margin: 96px 0 0 34px;
+			margin: 96px 0 0 37px;
 		}
 
 		.info-main {
