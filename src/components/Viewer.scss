@@ -4,7 +4,7 @@
 	--value: hsl(3, 65%, 48%);
 	--line: hsl(214 33% 15% / .2);
 	--label: 48px;
-	--close: 56px;
+	--close: 80px;
 
 	padding: 0;
 	overflow: hidden;
@@ -108,26 +108,47 @@
 		}
 	}
 
-	// 오른쪽 끝 칸
+	// 오른쪽 끝 칸: 닫기 ✕
 	.btn-modal-close {
 		right: 0;
 		top: 0;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 6px;
 		width: var(--close);
 		height: 56px;
 		padding: 0;
 		border: 0;
 		border-left: 1px solid var(--line);
 		border-radius: 0;
-		background: none;
-		font-size: 16px;
+		background: var(--ink);
+		color: var(--paper);
+		font-family: "Pretendard Variable", Pretendard, sans-serif;
+		font-size: 14px;
+		font-weight: 500;
 		cursor: pointer;
+		transition: background-color .2s;
 
 		&::before {
-			color: var(--ink);
+			position: static;
+			order: 1;
+			width: 14px;
+			height: 14px;
+			color: inherit;
+			transform: none;
 		}
 
-		&:hover::before {
-			color: var(--value);
+		>span:not(.btn-modal-close-text) {
+			display: none;
+		}
+
+		.btn-modal-close-text {
+			font-family: inherit;
+		}
+
+		&:hover {
+			background-color: var(--value);
 		}
 	}
 
@@ -190,7 +211,7 @@
 
 	@media (min-width: 1024px) {
 		--label: 104px;
-		--close: 84px;
+		--close: 120px;
 
 		.viewer-bar {
 			display: flex;
@@ -239,6 +260,8 @@
 
 		.btn-modal-close {
 			height: 83px;
+			gap: 8px;
+			font-size: 16px;
 		}
 
 		.viewer-images {

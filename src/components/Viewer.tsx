@@ -13,11 +13,16 @@ interface FrameProps {
 	children: ReactNode;
 }
 
+/** 목업(iframe)을 누르면 키보드 입력이 그 안으로 넘어가 Esc가 안 먹으므로, 마우스가 윗줄로 나오면 되찾아 옴 */
+const releaseFrameFocus = () => {
+	if (document.activeElement instanceof HTMLIFrameElement) document.activeElement.blur();
+};
+
 /** 화면 전체를 쓰는 보기 창. 윗줄은 상단 메뉴와 같은 칸 구조 */
 function Frame({ label, title, onClose, tools, children }: FrameProps) {
 	return (
 		<Modal isOpen onClose={onClose} type="viewer">
-			<div className="viewer-bar">
+			<div className="viewer-bar" onPointerEnter={releaseFrameFocus}>
 				<b className="viewer-label">{label}</b>
 				<h2 className="viewer-title">{title}</h2>
 				{tools}
