@@ -6,13 +6,14 @@ import { MAIN_CATEGORY } from '@/types/config'; // 데이터 경로에 맞게 �
 import './SelectNavList.scss';
 
 interface Props {
+	usedCategories: string[]; // 프로젝트가 있는 카테고리 이름
 	selectedCategory: string; // ['all'] 또는 ['웹', 'UI'] 형태
 	//onCategoryChange: (newList: string[]) => void;
 }
 
-export default function SelectNavList({ selectedCategory }: Props) {
+export default function SelectNavList({ selectedCategory, usedCategories }: Props) {
 	// '알 수 없음' 제외한 목록 생성
-	const categoryList = [{ name: 'all', type: 0 }, ...MAIN_CATEGORY.filter(cat => cat.type !== 6)];
+	const categoryList = [{ name: 'all', type: 0 }, ...MAIN_CATEGORY.filter(cat => cat.type !== 6 && usedCategories.includes(cat.name))];
 	const [isScrolled, setIsScrolled] = useState(false);
 
 	useEffect(() => {

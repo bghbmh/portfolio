@@ -2,9 +2,9 @@
 	display: flex;
 	align-items: center;
 	width: 100%;
-	max-width: 1280px;
+	max-width: none;
 	--p-bottom: 24px;
-	padding: var(--p-bottom) 12px;
+	padding: var(--p-bottom) 16px;
 	margin: 0 auto;
 	font-size: 18px; // 기존 16px에서 2px 키움
 	overflow-x: auto;
@@ -135,9 +135,13 @@
 
 
 	@media(min-width: 1024px) {
+		padding: 20px 32px 48px;
+		--p-bottom: 48px;
 
 		&.is-scrolled {
 			position: fixed;
+			--p-bottom: 24px;
+			padding: 24px 32px;
 			width: auto;
 			top: -100px;
 			left: 0;
@@ -154,7 +158,7 @@
 
 		&.is-scrolled {
 			width: auto;
-			left: calc(50% - 640px);
+			left: 140px;
 			padding-top: 20px;
 			transition: left .5s;
 		}

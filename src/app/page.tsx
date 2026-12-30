@@ -3,7 +3,6 @@ import { DB_PATH } from '@/constants/paths';
 import { ProjectDataType } from "@/types/project.data";
 
 import HelloEveryone from "@/components/HelloEveryone";
-import MainItemWrap from "@/components/MainItemWrap";
 import SelectNavList from '@/components/SelectNavList';
 import ListItemWrap from '@/components/ListItemWrap';
 
@@ -40,13 +39,13 @@ export default async function Home({
 	const selectedCat = (resolvedSearchParams.category as string) || 'all';
 
 	// 필터링 로직 수정 (단일 값 비교로 성능/가독성 향상)
+	// 프로젝트가 있는 카테고리만 메뉴에 표시
+	const usedCategories = [...new Set(list.flatMap(item => item.category.map(cat => cat.name)))];
+
 	const filteredProjects = list.filter((item) => {
 		if (selectedCat === 'all') return true;
 		return item.category.some(cat => cat.name === selectedCat);
 	});
-
-	// 홈 화면용 메인 프로젝트 (currentView가 없을 때 사용)
-	const mainProjects = list.filter(item => item.mainOpen);
 
 	console.log("서버에서 데이터를 읽었습니다:", list.length, "건");
 
@@ -55,9 +54,9 @@ export default async function Home({
 		<>
 			{currentView === 'projects' ? (
 				<>
-					<SelectNavList selectedCategory={selectedCat} />
+					<SelectNavList selectedCategory={selectedCat} usedCategories={usedCategories} />
 					{/* 필터링된 데이터를 넘겨줍니다 */}
-					<ListItemWrap projects={filteredProjects} />
+					<ListItemWrap key={selectedCat} projects={filteredProjects} />
 				</>
 			) : (
 				<>
@@ -81,7 +80,6 @@ export default async function Home({
 
 						<div className="mouse"></div>
 					</section>
-					<MainItemWrap projects={mainProjects} />
 				</>
 			)}
 		</>

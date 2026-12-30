@@ -35,7 +35,7 @@
 
 	&.is-scrolled {
 		background-color: hsl(0, 0%, 93%);
-		background-color: hsl(0 0% 93% / .05); // 반투명 배경 (필수)
+		background-color: hsl(180 6% 90% / .9); // 짙은 줄 위에서도 메뉴가 읽히도록 불투명하게
 		// border-bottom: 1px solid rgba(255, 255, 255, 0.05);
 
 		// 💡 핵심: 백드롭 필터
@@ -259,6 +259,17 @@ footer.common {
 
 
 
+
+// 프로젝트 목록 화면: 도트 무늬 없이 단색 배경
+body:has(.list-item-wrap),
+.common-container:has(.list-item-wrap) {
+	background-color: hsl(180, 6%, 90%);
+	background-image: none;
+}
+
+body:has(.list-item-wrap) .common-header {
+	background-color: hsl(180, 6%, 90%);
+}
 
 .common-container {
 	display: block;

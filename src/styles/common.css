@@ -72,7 +72,7 @@ i.icon-svg-imagesmode {
 	flex-direction: column;
 	justify-content: center;
 	align-items: center;
-	min-height: 90vh;
+	min-height: calc(100vh - 102px); /* 상단 메뉴 높이를 뺀 한 화면 */
 
 	position: relative;
 	z-index: 1;
@@ -215,6 +215,20 @@ h2 img {
 
 
 
+@media(min-width: 768px) {
+	.hello {
+		min-height: calc(100vh - 83px);
+	}
+}
+
+/* 1200px 이상에서는 소개글을 항상 한 줄로 */
+@media(min-width: 1200px) {
+	.hello .overview {
+		font-size: min(17px, 1.22vw);
+		white-space: nowrap;
+	}
+}
+
 .text-animation {
 	-webkit-user-select: none;
 	user-select: none;
@@ -233,7 +247,7 @@ h2 img {
 
 .textLoop {
 	animation: textLoop 30s linear infinite;
-	background-image: url("/assets/img/common/ㅂㅁㅎ3.svg");
+	background-image: url("/img/common/ㅂㅁㅎ3.svg");
 	background-repeat: repeat-x;
 	background-size: auto;
 	width: calc(100% + (1062px));
@@ -245,7 +259,7 @@ h2 img {
 }
 
 .textLoop.type2 {
-	background-image: url("/assets/img/common/ㅂㅁㅎ.svg");
+	background-image: url("/img/common/ㅂㅁㅎ.svg");
 	opacity: 1;
 }
 
