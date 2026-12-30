@@ -1,27 +1,25 @@
 "use client";
+import ContactCard from '@/components/ContactCard';
+import { moveTo } from '@/hooks/useInProjects';
+
 export default function Footer() {
+
+	const handleMailClick = () => {
+		if (typeof window !== 'undefined' && (window as any).gtag) {
+			(window as any).gtag('event', 'contact_click', {
+				'event_label': 'email'
+			});
+		}
+	};
 
 	return (
 		<footer className="common">
-			<div className="contents-wrap">
-				<div>
-					<a
-						className="btn btn-link"
-						href="mailto:bakminhui0@gmail.com"
-						onClick={() => {
-							if (typeof window !== 'undefined' && (window as any).gtag) {
-								(window as any).gtag('event', 'contact_click', {
-									'event_label': 'email'
-								});
-							}
-						}}
-					>bakminhui0@gmail.com</a>
-
-					<p><small>html + css + javascript + react = 박민희</small></p>
-					<p><small>{"{ typescript, nodejs }"}  ⊂  beginner</small></p>
+			<ContactCard dark onMailClick={handleMailClick}>
+				<div className="info-end">
+					<dt>ⓒ 2026</dt>
+					<dd>ㅂㅁㅎ<button type="button" className="to-top" onClick={() => moveTo('top')}>맨 위로 ↑</button></dd>
 				</div>
-				<span className="madein">ⓒ 2026 ㅂㅁㅎ</span>
-			</div>
+			</ContactCard>
 		</footer>
 	);
 };

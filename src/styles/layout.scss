@@ -5,12 +5,12 @@
  */
 
 :root {
-	--hh: 300px;
+	--hh: 430px; // 푸터 높이
 }
 
 @media(min-width: 768px) {
 	:root {
-		--hh: 400px;
+		--hh: 380px;
 	}
 }
 
@@ -175,70 +175,69 @@
 
 
 
+// 목록 아래에 고정되어 있다가, 끝까지 내리면 드러남
 footer.common {
 	position: fixed;
 	bottom: 0;
 	z-index: -1;
 	width: 100%;
-
 	height: var(--hh);
-	display: block;
-	z-index: -1;
-	background-color: var(--bs-body-color);
 
-	.contents-wrap {
-		position: relative;
-		top: 100%;
-		transform: translateY(-150%);
-		left: 5%;
-		width: 94%;
-		display: block;
-		overflow: visible;
-		padding-bottom: 5em;
+	// 세로 안내선이 목록과 이어지도록 라벨 칸 너비를 맞춤
+	.info-card {
+		--label: 48px;
 
-		color: hsl(180, 6%, 90%);
-		display: flex;
-		justify-content: space-between;
-
-		a[href*="mailto"] {
-			color: hsl(180, 6%, 90%);
-			font-size: 5.6vw;
-			font-family: "Archivo Expanded", "Pretendard Variable", sans-serif;
-			font-weight: 200;
-			transition: all .2s;
-		}
-
-		.madein {
-			display: inline-flex;
-			transform: rotate(-90deg) translate(-150px, 250%);
-			transform-origin: 0 0;
-			flex: none;
-			align-self: end;
-			font-size: 12px;
-		}
-
+		grid-template-rows: 1fr auto;
+		height: 100%;
 	}
 
-	@media(min-width: 768px) {
-		--hh: 400px;
+	.info-label {
+		margin: 40px 0 0 16px;
+	}
 
-		.contents-wrap {
-			transform: translateY(-100%);
+	.info-main {
+		padding-top: 36px;
+		padding-bottom: 24px;
+	}
 
-			a[href*="mailto"] {
-				font-size: min(5.4vw, 72px);
-				font-weight: 100;
-			}
+	.info-end dd {
+		display: flex;
+		justify-content: space-between;
+		gap: 16px;
+	}
 
-			.madein {
-				transform: rotate(-90deg) translate(-20%, 250%);
-			}
+	.to-top {
+		appearance: none;
+		padding: 0;
+		border: 0;
+		border-bottom: 1px solid currentColor;
+		background: none;
+		color: var(--ink);
+		font: inherit;
+		line-height: 1.3;
+		cursor: pointer;
+
+		&:hover {
+			color: var(--value);
+		}
+	}
+
+	@media (min-width: 768px) {
+		.info-card {
+			--label: 104px;
+			--indent: 12px;
+		}
+
+		.info-label {
+			margin: 76px 0 0 32px;
+		}
+
+		.info-main {
+			padding-top: 72px;
+			padding-bottom: 40px;
 		}
 	}
 }
-
-
-
 
 .projects {
 	min-height: 100vh;

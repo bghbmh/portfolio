@@ -5,6 +5,7 @@
 	--value: hsl(3, 65%, 48%);
 	--line: hsl(214 33% 15% / .2);
 	--space: rgb(255 121 114 / .16);
+	--sub: hsl(214, 13%, 34%);
 	--label: 44px;
 	--indent: 12px;
 
@@ -15,6 +16,15 @@
 	background-color: var(--paper);
 	color: var(--ink);
 	word-break: keep-all;
+
+	// 남색 바탕 (펼친 프로젝트와 같은 색)
+	&.is-dark {
+		--ink: hsl(180, 6%, 90%);
+		--paper: hsl(214, 33%, 15%);
+		--value: hsl(4, 100%, 78%);
+		--line: hsl(0 0% 100% / .16);
+		--sub: hsl(212, 24%, 72%);
+	}
 
 	// 라벨 칸과 내용 칸 사이의 안내선
 	&::before {
@@ -39,7 +49,7 @@
 		writing-mode: vertical-rl;
 		text-orientation: sideways;
 		transform: rotate(180deg);
-		color: hsl(214, 13%, 34%);
+		color: var(--sub);
 		font-size: 13px;
 		line-height: 1;
 
@@ -84,7 +94,7 @@
 		}
 
 		dt {
-			color: hsl(214, 13%, 34%);
+			color: var(--sub);
 			font-size: 13px;
 			font-weight: 400;
 		}

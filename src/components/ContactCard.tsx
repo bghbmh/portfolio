@@ -1,13 +1,19 @@
 "use client";
 
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import TypeTitle from './TypeTitle';
 import './InfoCard.scss';
 
 const EMAIL = 'bakminhui0@gmail.com';
 
-/** 연락처 창 내용: 첫 화면의 조판처럼 메일 주소를 칸에 담아 보여 줌 */
-export default function ContactCard({ onMailClick }: { onMailClick: () => void }) {
+interface ContactCardProps {
+	onMailClick: () => void;
+	dark?: boolean;       // 남색 바탕 (푸터)
+	children?: ReactNode; // 표 끝에 더할 칸
+}
+
+/** 연락처 창과 푸터 내용: 첫 화면의 조판처럼 메일 주소를 칸에 담아 보여 줌 */
+export default function ContactCard({ onMailClick, dark = false, children }: ContactCardProps) {
 	const [copied, setCopied] = useState(false);
 
 	const copyEmail = async () => {
@@ -22,7 +28,7 @@ export default function ContactCard({ onMailClick }: { onMailClick: () => void }
 	};
 
 	return (
-		<div className="info-card contact-card">
+		<div className={`info-card contact-card ${dark ? 'is-dark' : ''}`}>
 			<div className="info-label"><b>메일</b><span>연락처</span></div>
 
 			<div className="info-main">
@@ -38,6 +44,7 @@ export default function ContactCard({ onMailClick }: { onMailClick: () => void }
 			<dl className="info-spec">
 				<div><dt>이름</dt><dd>html + css + javascript + react = 박민희</dd></div>
 				<div><dt>배우는 중</dt><dd>{'{ typescript, nodejs }  ⊂  beginner'}</dd></div>
+				{children}
 			</dl>
 		</div>
 	);
