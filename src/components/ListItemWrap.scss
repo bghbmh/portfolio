@@ -1,10 +1,5 @@
 .list-item-wrap {
 	display: block;
-
-	border-top: 1px solid var(--item-border-color);
-	border-bottom: 1px solid var(--item-border-color);
-
-	.list-item+.list-item {
-		border-top: 1px solid var(--item-border-color);
-	}
+	overflow-anchor: none;
+	border-bottom: 1px solid hsl(214 34% 15% / .2);
 }

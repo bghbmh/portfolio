@@ -1,8 +1,9 @@
 "use client";
-import React, { useState, useEffect } from 'react';
-import { useRouter, useSearchParams } from 'next/navigation'; // Next.js 라우팅 훅
+import React, { useState } from 'react';
+import { useInProjects, moveTo } from '@/hooks/useInProjects';
 import Modal from '@/components/Modal';
-import HelloEveryone from "@/components/HelloEveryone";
+import ContactCard from "@/components/ContactCard";
+import ProfileCard from "@/components/ProfileCard";
 
 
 interface props {
@@ -10,22 +11,22 @@ interface props {
 }
 
 export default function Header({ gnb }: props) {
-	const router = useRouter();
-	const searchParams = useSearchParams();
 
 	// 모달 제어를 위한 상태
 	const [modalType, setModalType] = useState<'profile' | 'contact' | null>(null);
-	const [isScrolled, setIsScrolled] = useState(false);
 
-	// 현재 선택된 메뉴 (URL 파라미터나 상태에 기반)
-	const currentParam = searchParams.get('current') || 'home';
-	const activeId = modalType || currentParam;
+	// 현재 선택된 메뉴 (모달 또는 보고 있는 위치에 기반)
+	const inProjects = useInProjects();
+	const activeId = modalType || (inProjects ? 'projects' : 'home');
 
-	useEffect(() => {
-		const handleScroll = () => setIsScrolled(window.scrollY > 300);
-		window.addEventListener('scroll', handleScroll);
-		return () => window.removeEventListener('scroll', handleScroll);
-	}, []);
+	// 한 페이지 안에서 이동하고, 주소도 그 위치에 맞게 바꿈 (선택한 분류는 유지)
+	const goTo = (target: 'top' | 'projects') => {
+		const url = new URL(window.location.href);
+		if (target === 'projects') url.searchParams.set('current', 'projects');
+		else url.searchParams.delete('current');
+		window.history.replaceState(null, '', url);
+		moveTo(target);
+	};
 
 	const handleMenuClick = (menu: any) => {
 		// 🚀 수정된 부분: 표준 gtag 방식으로 변경
@@ -38,17 +39,15 @@ export default function Header({ gnb }: props) {
 		if (menu.id === 'profile' || menu.id === 'contact') {
 			// 1. 모달 띄우기
 			setModalType(menu.id);
-		} else if (menu.url) {
-			// 2. 프로젝트 등 URL 파라미터 변경
-			router.push(menu.url);
-		} else if (menu.id === 'home') {
-			router.push('/');
+		} else if (menu.id === 'projects') {
+			// 2. 프로젝트 목록으로 이동
+			goTo('projects');
 		}
 	};
 
 	return (
 		<>
-			<header className={`common-header ${isScrolled ? 'is-scrolled' : ''}`}>
+			<header className="common-header">
 				<div className="logo">
 					<button
 						onClick={() => {
@@ -57,11 +56,12 @@ export default function Header({ gnb }: props) {
 									'event_label': '로고클릭'
 								});
 							}
-							router.push('/');
+							goTo('top');
 						}}
-						className={`btn ${activeId === 'home' ? 'current' : ''}`}
+						className="btn"
+						aria-label="Portfolio, 맨 위로"
 					>
-						<span className='option'>[ </span><b>Port<br />folio</b><span className='option'> ]</span>
+						<span>Port<br />folio</span>
 					</button>
 				</div>
 				<nav className="global-nav">
@@ -69,9 +69,10 @@ export default function Header({ gnb }: props) {
 						<button
 							key={menu.id}
 							className={`btn ${activeId === menu.id ? 'current' : ''}`}
+							aria-current={activeId === menu.id ? 'true' : undefined}
 							onClick={() => handleMenuClick(menu)}
 						>
-							<span className='option'>[ </span>{menu.name}<span className='option'> ]</span>
+							<span className="option" aria-hidden="true">[ </span>{menu.name}<span className="option" aria-hidden="true"> ]</span>
 						</button>
 					))}
 				</nav>
@@ -80,44 +81,23 @@ export default function Header({ gnb }: props) {
 			{/* 헤더 전용 모달들 */}
 			{modalType === 'profile' && (
 				<Modal isOpen={!!modalType} onClose={() => setModalType(null)} type="profile">
-					<div className="modal-header" >
-						<img src="/img/common/logo.svg" />
-					</div>
-					<div className="modal-body" >
-						<img src="/img/common/me.png" className="me" />
-						UX/UI 디자이너이자 웹 퍼블리셔로, 구조 설계와 반응형 UI, 접근성 개선에 강점을 갖고 있습니다. Figma, HTML/CSS, JavaScript를 주로 사용하며, 사용자 경험 중심의 문제 해결에 집중합니다.
-					</div>
+					<ProfileCard />
 				</Modal>
 			)}
 
 			{modalType === 'contact' && (
 				<Modal isOpen={!!modalType} onClose={() => setModalType(null)} type="contact">
-					<div className="modal-header" slot="modal-header">
-						<img src="/img/common/logo2.svg" />
-					</div>
-					<div className="modal-body" slot="modal-body">
-						<div className="c">
-							<a
-								className="btn mailto"
-								href="mailto:bghbmh@gmail.com"
-								onClick={() => {
-									if (typeof window !== 'undefined' && (window as any).gtag) {
-										(window as any).gtag('event', 'contact_click', {
-											'event_label': 'modal_email'
-										});
-									}
-								}}
-							>bghbmh@gmail.com</a>
-							<p><small>html + css + javascript + react = 박민희</small></p>
-							<p><small>{"{ typescript, nodejs }  ⊂  beginner"}</small></p>
-							<img src="/img/common/me.png" className="me" />
-						</div>
-						<div className="d">
-							<HelloEveryone />
-
-						</div>
-					</div>
-
+					<ContactCard
+						onMailClick={() => {
+							if (typeof window !== 'undefined' && (window as any).gtag) {
+								(window as any).gtag('event', 'contact_click', {
+									'event_label': 'modal_email'
+								});
+							}
+						}}
+					>
+						<div><dt>일하는 방식</dt><dd>프리랜서, 서울 · 경기</dd></div>
+					</ContactCard>
 				</Modal>
 			)}
 		</>

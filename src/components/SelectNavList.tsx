@@ -1,27 +1,29 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { MAIN_CATEGORY } from '@/types/config'; // 데이터 경로에 맞게 수정
+import { moveTo } from '@/hooks/useInProjects';
 import './SelectNavList.scss';
 
 interface Props {
+	counts: Record<string, number>; // 분류별 프로젝트 수
 	selectedCategory: string; // ['all'] 또는 ['웹', 'UI'] 형태
 	//onCategoryChange: (newList: string[]) => void;
 }
 
-export default function SelectNavList({ selectedCategory }: Props) {
+export default function SelectNavList({ selectedCategory, counts }: Props) {
 	// '알 수 없음' 제외한 목록 생성
-	const categoryList = [{ name: 'all', type: 0 }, ...MAIN_CATEGORY.filter(cat => cat.type !== 6)];
-	const [isScrolled, setIsScrolled] = useState(false);
+	const categoryList = [{ name: 'all', type: 0 }, ...MAIN_CATEGORY.filter(cat => cat.type !== 6 && counts[cat.name])];
 
+	// 분류를 바꾸면 바뀐 목록의 처음부터 보이게
+	const prevCategory = useRef(selectedCategory);
 	useEffect(() => {
-		const handleScroll = () => setIsScrolled(window.scrollY > 300);
-		window.addEventListener('scroll', handleScroll);
-		return () => window.removeEventListener('scroll', handleScroll);
-	}, []);
+		if (prevCategory.current === selectedCategory) return;
+		prevCategory.current = selectedCategory;
+		moveTo('projects', true);
+	}, [selectedCategory]);
 
-	const [indicatorStyle, setIndicatorStyle] = useState({ left: 0 });
 	// 각 탭 버튼들을 참조하기 위한 Ref
 	const tabRefs = useRef<{ [key: string]: HTMLAnchorElement | null }>({});
 	const navRef = useRef<HTMLDivElement>(null);
@@ -30,9 +32,7 @@ export default function SelectNavList({ selectedCategory }: Props) {
 
 		if (activeTab && navRef.current) {
 			const { offsetLeft, offsetWidth } = activeTab;
-			setIndicatorStyle({ left: offsetLeft + offsetWidth / 2 });
-
-			// 2. 모바일 중앙 스크롤 로직
+			// 모바일: 선택한 분류가 가운데 오도록 스크롤
 			const navContainer = navRef.current;
 			const scrollLeft = offsetLeft - (navContainer.offsetWidth / 2) + (offsetWidth / 2);
 
@@ -44,13 +44,7 @@ export default function SelectNavList({ selectedCategory }: Props) {
 	}, [selectedCategory]);
 
 	return (
-		<nav className={`select-nav-list ${isScrolled ? 'is-scrolled' : ''}`} ref={navRef}>
-			{/* 움직이는 인디케이터 (붉은 점) */}
-			<div
-				className="moving-indicator"
-				style={{ left: `${indicatorStyle.left}px` }}
-			/>
-
+		<nav className="select-nav-list" ref={navRef}>
 			{/* 카테고리 반복 */}
 			{categoryList.map((cat) => (
 				<Link
@@ -62,9 +56,11 @@ export default function SelectNavList({ selectedCategory }: Props) {
 					}}
 					href={`/?current=projects&category=${cat.name}`}
 					className={`btn ${selectedCategory === cat.name ? 'active' : ''}`}
+					aria-current={selectedCategory === cat.name ? 'true' : undefined}
 					scroll={false}
 				>
 					{cat.name === 'all' ? '모두보기' : cat.name}
+					<small aria-label={`프로젝트 ${counts[cat.name]}개`}>{counts[cat.name]}</small>
 				</Link>
 			))}
 		</nav>

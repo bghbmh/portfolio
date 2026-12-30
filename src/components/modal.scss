@@ -215,319 +215,45 @@
 	}
 }
 
-.modal.profile {
-	display: flex;
-	justify-content: center;
-	align-items: center;
-
-	.modal-dialog {
-		background-color: #f1f1f1;
-		border: 0px;
-		max-width: 400px;
-		width: 100%;
-
-
-
-		position: relative;
-		display: flex;
-		justify-content: center;
-		align-items: center;
-		flex-direction: column;
-
-		box-shadow: 0 0 40px hsla(228.4, 38.3%, 15.9%, 0.5);
-		border-radius: 3em;
-		box-sizing: border-box;
-
-
-		.btn-modal-close {
-			.btn-modal-close-icon {}
-
-			.btn-modal-close-text {}
-		}
-
-		.modal-header {
-			padding-top: 2em;
-			border-bottom: 0;
-			justify-content: center;
-
-			img {
-				width: 3em;
-			}
-		}
-
-		.modal-body {
-			display: flex;
-			flex-direction: column;
-			justify-content: center;
-			align-items: center;
-			gap: 1em;
-			height: 20em;
-			font-family: "Paperlogy";
-			font-weight: 400;
-			font-size: 18px;
-			padding: 0 2.5em 1em;
-
-			.me {
-				display: block;
-				width: 80px;
-			}
-		}
-	}
-}
-
+.modal.profile,
 .modal.contact {
 	width: 100%;
 	height: 100%;
 	display: flex;
-	justify-content: center;
-	align-items: center;
+	padding: 16px;
+	overflow-y: auto;
+	background-color: hsl(214 33% 8% / .72);
 
 	.modal-dialog {
-
-		background-color: #29296D;
-		border: 0px;
-		max-width: 1400px;
-		width: 100%;
-		color: #fff;
-		box-shadow: 0 0 40px hsla(228.4, 38.3%, 15.9%, 0.5);
-		border-radius: 3em;
-		box-sizing: border-box;
-		display: flex;
-		flex-direction: column;
 		position: relative;
-		margin: 1em;
+		width: 100%;
+		max-width: 1200px;
+		margin: auto;
+	}
 
-		.btn-modal-close {
-			right: calc(50% - 700px + 2em);
-			top: 2em;
-			width: 3.5em;
-			height: 3.5em;
+	// 오른쪽 위 모서리의 한 칸
+	.btn-modal-close {
+		right: 0;
+		top: 0;
+		width: 56px;
+		height: 56px;
+		padding: 0;
+		border: 0;
+		border-radius: 0;
+		background: none;
+		font-size: 16px;
+
+		&::before {
+			color: hsl(214, 33%, 15%);
 		}
 
-		.content {
-			background-color: #f1f1f1;
-			border: 0px;
-			max-width: 400px;
-			width: 100%;
-
-			box-shadow: 0 0 40px hsla(228.4, 38.3%, 15.9%, 0.5);
-			border-radius: 3em;
-			box-sizing: border-box;
-			display: flex;
-			flex-direction: column;
-			position: relative;
+		&:hover::before {
+			color: hsl(3, 65%, 48%);
 		}
 
-		.modal-header {
-			padding: 74px 56px 40px;
-			border-bottom: 0;
-
-			img {
-				width: 52px;
-			}
-		}
-
-		.modal-body {
-			display: flex;
-			gap: 24px;
-			height: 60vh;
-			padding: 0 56px 84px;
-
-			.c {
-				display: flex;
-				flex-direction: column;
-				flex: 1 1 60%;
-
-				.btn.mailto {
-					text-align: left;
-					font-weight: 900;
-					font-size: 60px;
-					color: #fff;
-					font-family: "Paperlogy";
-					padding: 0;
-					margin-bottom: .4em;
-
-					&:hover {
-						color: #ffd030;
-					}
-				}
-
-				p {
-					small {
-						font-family: "Paperlogy";
-						font-weight: 200;
-						font-size: 18px;
-					}
-				}
-
-				.me {
-					display: block;
-					width: 120px;
-					margin-top: auto;
-				}
-			}
-
-			.d {
-				// flex: 1 1 37%;
-				// align-self: end; 
-				flex: none;
-				height: 100%;
-				display: flex;
-				flex-direction: column;
-				align-self: end;
-				width: 40%;
-			}
-
-
-		}
-
-		header {
-			width: 100%;
-			margin-bottom: -3.2em;
-			margin-top: auto;
-
-			h2 {
-				.h2g {
-					gap: 0;
-					padding: 0;
-
-					svg path {
-						fill: hsl(0 0% 100% / 0.2);
-						stroke: hsl(0 100% 100% / .6);
-					}
-
-					&.color {
-						svg path {
-							fill: hsl(204 22% 14% / 0);
-							stroke: hsl(0 100% 100% / 1);
-							stroke-width: 2px;
-						}
-					}
-
-					&~.h2g {
-						margin-top: -3.2em;
-					}
-				}
-			}
-		}
-
-		@media(max-width: 1400px) {
-			.btn-modal-close {
-				right: calc(0% - 0px + 2em);
-			}
-		}
-
-		@media(max-width: 1280px) {
-			.modal-body {
-				.c {
-					.btn.mailto {
-						font-size: 40px;
-					}
-
-					.me {
-						width: 80px;
-					}
-				}
-			}
-		}
-
-		@media(max-width: 1024px) {
-			header {
-				width: 40%;
-				margin-bottom: unset;
-				margin-top: unset;
-				position: absolute;
-				bottom: calc(84px - 3.2em);
-				right: 56px;
-
-				h2 {
-					.h2g {
-						&~.h2g {
-							margin-top: -3.2em;
-						}
-					}
-				}
-			}
-		}
-
-		@media(max-width: 768px) {
-			.modal-body {
-				.c {
-					.btn.mailto {
-						font-size: 32px;
-					}
-
-					.me {
-						width: 60px;
-					}
-				}
-
-				header {
-					h2 {
-						.h2g {
-							&~.h2g {
-								margin-top: -2.2em;
-							}
-						}
-					}
-				}
-
-			}
-
-		}
-
-		@media(max-width: 600px) {
-			.modal-header {
-				padding: 64px 42px 40px;
-
-				img {
-					width: 40px;
-				}
-			}
-
-
-			.modal-body {
-				flex-direction: column;
-				padding: 0 42px 64px;
-				height: auto;
-				min-height: 55vh;
-
-				.c {
-
-					.btn.mailto {
-						font-size: 20px;
-					}
-
-					p {
-						small {
-							font-size: 12px;
-						}
-					}
-
-					.me {
-						width: 50px;
-					}
-				}
-
-				.d {
-					flex-grow: 0;
-					width: 100%;
-				}
-
-				header {
-					position: static;
-					width: 100%;
-				}
-			}
-		}
-
-		@media(max-width: 500px) {
-			.modal-body {
-				header {
-					margin-bottom: -2.2em;
-				}
-			}
-
+		&:focus-visible {
+			outline: 2px solid rgb(255, 121, 114);
+			outline-offset: -4px;
 		}
 	}
 }
