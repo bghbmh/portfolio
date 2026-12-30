@@ -60,7 +60,7 @@ export default async function Home({
 	return (
 		<>
 			<section className="intro">
-				<IntroSample initial={String(resolvedSearchParams.intro ?? "1")} />
+				<IntroSample initialType={String(resolvedSearchParams.intro ?? "1")} initialCopy={String(resolvedSearchParams.copy ?? "1")} />
 				<div className="intro-text">
 					<p className="job">UXUI <strong>design</strong><span>/</span>UI <strong>development</strong></p>
 					<p className="overview">
