@@ -2,7 +2,7 @@ import fs from "fs/promises";
 import { DB_PATH } from '@/constants/paths';
 import { ProjectDataType } from "@/types/project.data";
 
-import HelloEveryone from "@/components/HelloEveryone";
+import IntroName from "@/components/IntroName";
 import SelectNavList from '@/components/SelectNavList';
 import ListItemWrap from '@/components/ListItemWrap';
 
@@ -58,24 +58,15 @@ export default async function Home({
 
 	return (
 		<>
-			<section className="hello">
-				<HelloEveryone />
-				<div className="contents-wrap">
-					<div className="job">
-						<p><small>UXUI</small> <strong>design</strong></p>
-						<span>+</span>
-						<p><small>UI</small> <strong>development</strong></p>
-					</div>
-					<div className="overview">
+			<section className="intro">
+				<IntroName />
+				<div className="intro-text">
+					<p className="job">UXUI <strong>design</strong><span>/</span>UI <strong>development</strong></p>
+					<p className="overview">
 						UX/UI 디자이너이자 웹 퍼블리셔로, 구조 설계와 반응형 UI, 접근성 개선에 강점을 갖고 있습니다. Figma, HTML/CSS, JavaScript를 주로 사용하며, 사용자 경험 중심의 문제 해결에 집중합니다.
-					</div>
+					</p>
 				</div>
-
-				<section className="bg text-animation">
-					<div className="textLoop"></div>
-				</section>
-
-				<div className="mouse"></div>
+				<span className="scroll-line" aria-hidden="true"></span>
 			</section>
 
 			<section id="projects" className="projects">

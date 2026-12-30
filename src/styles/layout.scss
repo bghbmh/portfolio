@@ -239,11 +239,9 @@ footer.common {
 
 
 
-// 프로젝트 목록: 도트 무늬 없이 단색 배경
 .projects {
 	min-height: 100vh;
 	scroll-margin-top: 74px; // 상단 메뉴에 가리지 않게
-	background-color: hsl(180, 6%, 90%);
 
 	@media(min-width: 1024px) {
 		scroll-margin-top: 0;
@@ -257,8 +255,5 @@ footer.common {
 .common-container {
 	display: block;
 	margin-bottom: var(--hh);
-	background-attachment: fixed;
-	background-color: hsl(200, 6%, 90%);
-	background-size: 3px 3px;
-	background-image: linear-gradient(0deg, hsla(0, 0%, 0%, 0) 0, hsla(0, 0%, 88%, 1) 3px), linear-gradient(90deg, hsla(0, 0%, 0%, 0) 0, hsla(0, 0%, 68%, 1) 5px);
+	background-color: hsl(180, 6%, 90%);
 }

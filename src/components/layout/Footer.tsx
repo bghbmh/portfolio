@@ -7,7 +7,7 @@ export default function Footer() {
 				<div>
 					<a
 						className="btn btn-link"
-						href="mailto:bghbmh@gmail.com"
+						href="mailto:bakminhui0@gmail.com"
 						onClick={() => {
 							if (typeof window !== 'undefined' && (window as any).gtag) {
 								(window as any).gtag('event', 'contact_click', {
@@ -15,7 +15,7 @@ export default function Footer() {
 								});
 							}
 						}}
-					>bghbmh@gmail.com</a>
+					>bakminhui0@gmail.com</a>
 
 					<p><small>html + css + javascript + react = 박민희</small></p>
 					<p><small>{"{ typescript, nodejs }"}  ⊂  beginner</small></p>

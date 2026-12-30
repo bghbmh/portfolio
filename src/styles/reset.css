@@ -249,13 +249,7 @@ body {
 body {
 	/* background-color: hsl(210, 5%, 90%); 
 	background-image: url(/assets/img/common2/background_noise.png); */
-	background-attachment: fixed;
-
-	background-color: hsl(200, 6%, 90%);
-	background-size: 3px 3px;
-	background-image:
-		linear-gradient(0deg, hsla(0, 0%, 0%, 0) 0, hsla(0, 0%, 88%, 1) 3px),
-		linear-gradient(90deg, hsla(0, 0%, 0%, 0) 0, hsla(0, 0%, 68%, 1) 5px);
+	background-color: hsl(180, 6%, 90%);
 	overflow-x: hidden;
 
 
