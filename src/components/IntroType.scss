@@ -1,0 +1,283 @@
+$navy: hsl(214, 33%, 15%);
+$coral-text: hsl(3, 65%, 48%);
+$paper: hsl(180, 6%, 90%);
+$line: hsl(214 33% 15% / .2);
+
+// 첫 화면
+.intro {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	box-sizing: border-box;
+	min-height: calc(100vh - 74px); // 상단 메뉴 높이를 뺀 한 화면
+	padding: 16px 16px 32px;
+	overflow: hidden;
+	color: hsl(214, 33%, 15%);
+
+	@media (min-width: 768px) {
+		min-height: calc(100vh - 83px);
+		padding: 16px 32px 40px;
+	}
+
+	.intro-text {
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+		margin-top: 40px;
+		animation: intro-text-in 1.2s 1.9s cubic-bezier(.16, 1, .3, 1) both;
+	}
+
+	.job {
+		display: block;
+		margin: 0;
+		font-family: inherit;
+		font-size: 18px;
+		font-weight: 300;
+		letter-spacing: -.02em;
+
+		strong {
+			font-weight: 700;
+		}
+
+		span {
+			margin: 0 .5em;
+			opacity: .45;
+		}
+	}
+
+	.overview {
+		margin: 0;
+		color: hsl(214, 13%, 34%);
+		text-wrap: pretty;
+	}
+
+	// 1200px 이상에서는 소개글을 항상 한 줄로
+	@media (min-width: 1200px) {
+		.overview {
+			font-size: min(16px, 1.2vw);
+			white-space: nowrap;
+		}
+	}
+
+	// 아래에 목록이 있다는 표시: 선을 따라 내려가는 붉은 점
+	.scroll-line {
+		position: absolute;
+		right: 24px;
+		bottom: 0;
+		width: 1px;
+		height: 72px;
+		background-color: hsl(214 33% 15% / .25);
+
+		&::before {
+			content: "";
+			position: absolute;
+			left: -3px;
+			top: 0;
+			width: 7px;
+			height: 7px;
+			border-radius: 50%;
+			background-color: rgb(255, 121, 114);
+			animation: intro-scroll 2.6s cubic-bezier(.65, 0, .35, 1) infinite;
+		}
+
+		@media (min-width: 768px) {
+			right: 40px;
+			height: 104px;
+		}
+	}
+}
+
+// 첫 화면 문장
+.intro-type {
+	--weight: 900;
+	--width: .98em;
+
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	min-width: 0;
+	font-size: min(14vw, 14vh);
+
+	h2 {
+		position: relative;
+		margin: 0;
+		color: $navy;
+		font-family: "Pretendard Variable", Pretendard, sans-serif;
+		font-size: inherit;
+		line-height: 1.2;
+		white-space: nowrap;
+	}
+
+	.line {
+		position: relative;
+		display: block;
+		width: max-content;
+	}
+
+	// 굵기가 바뀌어도 옆 글자를 밀지 않도록 칸 너비를 따로 정함
+	.char {
+		position: relative;
+		display: inline-block;
+		width: var(--width);
+		font-weight: var(--weight);
+		text-align: center;
+
+		&.space {
+			width: .3em;
+		}
+	}
+
+	// 조판: 안내선, 띄어쓰기 칸, 굵기 값
+	.front {
+		position: relative;
+		display: block;
+
+		.line::before {
+			content: "";
+			position: absolute;
+			inset: 0 -100vw;
+			border-top: 1px solid $line;
+			pointer-events: none;
+		}
+
+		.line:last-child::before {
+			border-bottom: 1px solid $line;
+		}
+
+		.char::before {
+			content: "";
+			position: absolute;
+			inset: 0;
+			box-shadow: -1px 0 $line;
+		}
+
+		.char:last-child::before {
+			box-shadow: -1px 0 $line, 1px 0 $line;
+		}
+
+		.space::before {
+			background-color: rgb(255 121 114 / .16);
+		}
+	}
+
+	small {
+		display: none;
+		position: absolute;
+		left: 7px;
+		top: 7px;
+		color: $coral-text;
+		font-size: 12px;
+		font-weight: 400;
+		font-variant-numeric: tabular-nums;
+		line-height: 1;
+	}
+
+	dl {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 6px 28px;
+		margin: 20px 0 0;
+		font-size: 14px;
+
+		div {
+			display: flex;
+			gap: 8px;
+		}
+
+		dt {
+			color: hsl(214, 13%, 34%);
+			font-weight: 400;
+		}
+
+		dd {
+			margin: 0;
+			color: $coral-text;
+			font-weight: 500;
+		}
+	}
+
+	.line::before,
+	.char::before,
+	small,
+	dl {
+		transition: opacity .9s;
+	}
+
+	// 겹: 조판 요소를 감추고 뒤의 윤곽을 펼침
+	&[data-mode="layers"] {
+
+		.line::before,
+		.char::before,
+		small,
+		dl {
+			opacity: 0;
+		}
+	}
+
+	.layer {
+		position: absolute;
+		inset: 0;
+		// 앞 글자가 뒤 윤곽을 가리도록 배경색으로 채움
+		color: $paper;
+		-webkit-text-stroke: var(--stroke, 1.2px) hsl(214 25% calc(38% + var(--depth) * 6%));
+		paint-order: stroke fill;
+		opacity: var(--open, 0);
+		transform: translate(calc(var(--dx, 0em) * var(--depth)), calc(var(--dy, 0em) * var(--depth)));
+	}
+
+	&[data-mode="spec"] .layer {
+		visibility: hidden;
+	}
+
+	@media (min-width: 768px) {
+		--stroke: 2px;
+
+		font-size: min(13.4vw, 23vh);
+
+		small {
+			display: block;
+		}
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.intro .intro-text,
+	.intro .scroll-line::before {
+		animation: none;
+	}
+
+	.intro-type {
+		--weight: 45;
+		--width: .8em;
+
+		small {
+			display: none;
+		}
+	}
+}
+
+@keyframes intro-text-in {
+	from {
+		opacity: 0;
+		transform: translateY(20px);
+	}
+}
+
+@keyframes intro-scroll {
+	0% {
+		top: 0;
+		opacity: 0;
+	}
+
+	25% {
+		opacity: 1;
+	}
+
+	80%,
+	100% {
+		top: calc(100% - 7px);
+		opacity: 0;
+	}
+}

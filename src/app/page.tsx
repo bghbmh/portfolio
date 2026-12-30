@@ -2,8 +2,7 @@ import fs from "fs/promises";
 import { DB_PATH } from '@/constants/paths';
 import { ProjectDataType } from "@/types/project.data";
 
-import "@/components/IntroName.scss";
-import IntroSample from "@/components/IntroSample";
+import IntroType from "@/components/IntroType";
 import SelectNavList from '@/components/SelectNavList';
 import ListItemWrap from '@/components/ListItemWrap';
 
@@ -45,6 +44,9 @@ export default async function Home({
 	// URL 파라미터 읽기
 	const selectedCat = (resolvedSearchParams.category as string) || 'all';
 
+	// 첫 화면 전환 시간 비교용: ?turn=30 처럼 초 단위로 바꿔 볼 수 있음
+	const turnSeconds = Number(resolvedSearchParams.turn) || undefined;
+
 	// 필터링 로직 수정 (단일 값 비교로 성능/가독성 향상)
 	// 프로젝트가 있는 카테고리만 메뉴에 표시
 	const usedCategories = [...new Set(list.flatMap(item => item.category.map(cat => cat.name)))];
@@ -60,7 +62,7 @@ export default async function Home({
 	return (
 		<>
 			<section className="intro">
-				<IntroSample initialType={String(resolvedSearchParams.intro ?? "1")} initialCopy={String(resolvedSearchParams.copy ?? "1")} />
+				<IntroType turnSeconds={turnSeconds} />
 				<div className="intro-text">
 					<p className="job">UXUI <strong>design</strong><span>/</span>UI <strong>development</strong></p>
 					<p className="overview">
