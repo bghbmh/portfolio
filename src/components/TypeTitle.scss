@@ -1,0 +1,70 @@
+// 한 자씩 나눈 제목. 쓰는 곳에서 --weight(굵기) --line(안내선) --space(띄어쓰기 칸)를 정함
+.type-title {
+	display: block;
+	text-wrap: balance;
+	isolation: isolate; // 글자 칸을 글자 뒤, 배경 앞에
+}
+
+.type-title .word {
+	display: inline-block;
+	vertical-align: top;
+	white-space: nowrap;
+}
+
+.type-title .char,
+.type-title .space {
+	position: relative;
+	display: inline-block;
+	vertical-align: top;
+
+	// 글자 칸 안내선
+	&::before {
+		content: "";
+		position: absolute;
+		z-index: -1;
+		inset: 0;
+		box-shadow: -1px 0 var(--line);
+		opacity: 0;
+		transition: opacity .35s;
+	}
+}
+
+.type-title .char {
+	margin: 0 -.025em;
+	font-weight: var(--weight, 100);
+	text-align: center;
+	transition: font-weight .5s calc(var(--order) * 22ms) cubic-bezier(.65, 0, .35, 1);
+
+	// 굵은 글자만큼 칸 너비를 미리 잡아 둠
+	&::after {
+		content: attr(data-char) / "";
+		display: block;
+		height: 0;
+		overflow: hidden;
+		font-weight: 700;
+		visibility: hidden;
+	}
+}
+
+.type-title .space {
+	width: .26em;
+	margin-left: .025em;
+
+	&::before {
+		background-color: var(--space);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.type-title .char {
+		animation: none !important;
+		transition: none;
+	}
+}
+
+// 굵은 글자가 한 자씩 얇아짐
+@keyframes type-title-settle {
+	from {
+		font-weight: 700;
+	}
+}

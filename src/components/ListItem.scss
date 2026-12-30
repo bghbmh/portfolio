@@ -1,5 +1,6 @@
 .list-item {
 	--ink: hsl(214, 33%, 15%);
+	--paper: hsl(180, 6%, 90%);
 	--sub: hsl(214, 13%, 38%);
 	--value: hsl(3, 65%, 48%);
 	--line: hsl(214 33% 15% / .2);
@@ -55,25 +56,32 @@
 		b {
 			padding: 6px 3px;
 			border-radius: 10em;
-			background-color: #333;
-			color: #fff;
+			border: 1px solid var(--pill);
+			background-color: var(--pill);
+			color: var(--color);
 			font-size: 12px;
 			font-weight: 400;
 
+			// 남색과 붉은색을 채움 · 테두리로 나눠 분류를 구분
+			--color: var(--paper);
+			--pill: var(--ink);
+
+			// 웹
 			&[data-type="1"] {
-				background-color: rgb(231, 108, 102);
+				--pill: var(--value);
 			}
 
+			// 인쇄
 			&[data-type="2"] {
-				background-color: rgb(77, 177, 112);
+				--color: var(--ink);
+				background-color: transparent;
 			}
 
+			// 콘텐츠
 			&[data-type="3"] {
-				background-color: rgb(248, 176, 29);
-			}
-
-			&[data-type="4"] {
-				background-color: hsl(205, 94%, 38%);
+				--color: var(--value);
+				--pill: var(--value);
+				background-color: transparent;
 			}
 		}
 	}
@@ -115,61 +123,8 @@
 		}
 	}
 
-	// 한 자씩 나눈 제목 (TypeTitle)
 	.type-title {
 		--weight: 200;
-		display: block;
-		isolation: isolate; // 글자 칸을 글자 뒤, 배경 앞에
-	}
-
-	.word {
-		display: inline-block;
-		vertical-align: top;
-		white-space: nowrap;
-	}
-
-	.char,
-	.space {
-		position: relative;
-		display: inline-block;
-		vertical-align: top;
-
-		// 글자 칸 안내선
-		&::before {
-			content: "";
-			position: absolute;
-			z-index: -1;
-			inset: 0;
-			box-shadow: -1px 0 var(--line);
-			opacity: 0;
-			transition: opacity .35s;
-		}
-	}
-
-	.char {
-		margin: 0 -.025em;
-		font-weight: var(--weight);
-		text-align: center;
-		transition: font-weight .5s calc(var(--order) * 22ms) cubic-bezier(.65, 0, .35, 1);
-
-		// 굵은 글자만큼 칸 너비를 미리 잡아 둠
-		&::after {
-			content: attr(data-char) / "";
-			display: block;
-			height: 0;
-			overflow: hidden;
-			font-weight: 700;
-			visibility: hidden;
-		}
-	}
-
-	.space {
-		width: .26em;
-		margin-left: .025em;
-
-		&::before {
-			background-color: var(--space);
-		}
 	}
 
 	.list-item-tools {
@@ -211,6 +166,8 @@
 
 	// 펼친 줄
 	&.is-open {
+		--ink: #fff;
+		--paper: hsl(214, 33%, 15%);
 		--sub: hsl(212, 24%, 72%);
 		--value: hsl(4, 100%, 78%);
 		--line: hsl(0 0% 100% / .16);
@@ -234,7 +191,7 @@
 
 		// 굵은 제목이 한 자씩 얇아지며 칸이 남음
 		.char {
-			animation: list-title-settle .9s calc(var(--order) * 45ms + .1s) cubic-bezier(.65, 0, .35, 1) both;
+			animation: type-title-settle .9s calc(var(--order) * 45ms + .1s) cubic-bezier(.65, 0, .35, 1) both;
 		}
 
 		.char::before,
@@ -489,8 +446,6 @@
 
 	@media (prefers-reduced-motion: reduce) {
 
-		.char,
-		&.is-open .char,
 		&.is-open .list-item-panel,
 		&.is-open .list-item-image {
 			animation: none;
@@ -503,11 +458,5 @@
 	from {
 		opacity: 0;
 		transform: translateY(24px);
-	}
-}
-
-@keyframes list-title-settle {
-	from {
-		font-weight: 700;
 	}
 }

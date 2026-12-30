@@ -30,6 +30,16 @@ export default function Modal({ isOpen, onClose, children, type }: ModalProps) {
 		};
 	}, [isOpen]); // isOpen을 의존성 배열에 추가!
 
+	// Esc 키로 닫기
+	useEffect(() => {
+		if (!isOpen) return;
+		const handleKeyDown = (e: KeyboardEvent) => {
+			if (e.key === 'Escape') onClose();
+		};
+		window.addEventListener('keydown', handleKeyDown);
+		return () => window.removeEventListener('keydown', handleKeyDown);
+	}, [isOpen, onClose]);
+
 	if (!mounted || !isOpen) return null;
 
 	const modalRoot = document.getElementById("modal-root");

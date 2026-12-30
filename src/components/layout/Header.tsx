@@ -2,7 +2,7 @@
 import React, { useState, useEffect } from 'react';
 import { useInProjects, moveTo } from '@/hooks/useInProjects';
 import Modal from '@/components/Modal';
-import HelloEveryone from "@/components/HelloEveryone";
+import ContactCard from "@/components/ContactCard";
 
 
 interface props {
@@ -97,32 +97,15 @@ export default function Header({ gnb }: props) {
 
 			{modalType === 'contact' && (
 				<Modal isOpen={!!modalType} onClose={() => setModalType(null)} type="contact">
-					<div className="modal-header" slot="modal-header">
-						<img src="/img/common/logo2.svg" />
-					</div>
-					<div className="modal-body" slot="modal-body">
-						<div className="c">
-							<a
-								className="btn mailto"
-								href="mailto:bakminhui0@gmail.com"
-								onClick={() => {
-									if (typeof window !== 'undefined' && (window as any).gtag) {
-										(window as any).gtag('event', 'contact_click', {
-											'event_label': 'modal_email'
-										});
-									}
-								}}
-							>bakminhui0@gmail.com</a>
-							<p><small>html + css + javascript + react = 박민희</small></p>
-							<p><small>{"{ typescript, nodejs }  ⊂  beginner"}</small></p>
-							<img src="/img/common/me.png" className="me" />
-						</div>
-						<div className="d">
-							<HelloEveryone />
-
-						</div>
-					</div>
-
+					<ContactCard
+						onMailClick={() => {
+							if (typeof window !== 'undefined' && (window as any).gtag) {
+								(window as any).gtag('event', 'contact_click', {
+									'event_label': 'modal_email'
+								});
+							}
+						}}
+					/>
 				</Modal>
 			)}
 		</>

@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react';
+import './TypeTitle.scss';
 
 /** 제목을 한 자씩 칸에 담음. 칸 너비는 굵은 글자 기준이라 굵기가 바뀌어도 줄이 흔들리지 않음 */
 export default function TypeTitle({ text }: { text: string }) {
