@@ -196,15 +196,15 @@ footer.common {
 		overflow: visible;
 		padding-bottom: 5em;
 
-		color: #fff;
+		color: hsl(180, 6%, 90%);
 		display: flex;
 		justify-content: space-between;
 
 		a[href*="mailto"] {
-			color: #fff;
-			font-size: 1.5em;
-			font-family: 'Oceanwide';
-			font-weight: 600;
+			color: hsl(180, 6%, 90%);
+			font-size: 5.6vw;
+			font-family: "Archivo Expanded", "Pretendard Variable", sans-serif;
+			font-weight: 200;
 			transition: all .2s;
 		}
 
@@ -226,7 +226,8 @@ footer.common {
 			transform: translateY(-100%);
 
 			a[href*="mailto"] {
-				font-size: 4.5em;
+				font-size: min(5.4vw, 72px);
+				font-weight: 100;
 			}
 
 			.madein {

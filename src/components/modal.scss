@@ -215,66 +215,7 @@
 	}
 }
 
-.modal.profile {
-	display: flex;
-	justify-content: center;
-	align-items: center;
-
-	.modal-dialog {
-		background-color: #f1f1f1;
-		border: 0px;
-		max-width: 400px;
-		width: 100%;
-
-
-
-		position: relative;
-		display: flex;
-		justify-content: center;
-		align-items: center;
-		flex-direction: column;
-
-		box-shadow: 0 0 40px hsla(228.4, 38.3%, 15.9%, 0.5);
-		border-radius: 3em;
-		box-sizing: border-box;
-
-
-		.btn-modal-close {
-			.btn-modal-close-icon {}
-
-			.btn-modal-close-text {}
-		}
-
-		.modal-header {
-			padding-top: 2em;
-			border-bottom: 0;
-			justify-content: center;
-
-			img {
-				width: 3em;
-			}
-		}
-
-		.modal-body {
-			display: flex;
-			flex-direction: column;
-			justify-content: center;
-			align-items: center;
-			gap: 1em;
-			height: 20em;
-			font-family: "Paperlogy";
-			font-weight: 400;
-			font-size: 18px;
-			padding: 0 2.5em 1em;
-
-			.me {
-				display: block;
-				width: 80px;
-			}
-		}
-	}
-}
-
+.modal.profile,
 .modal.contact {
 	width: 100%;
 	height: 100%;
@@ -288,8 +229,6 @@
 		width: 100%;
 		max-width: 1200px;
 		margin: auto;
-		background-color: hsl(214, 33%, 15%);
-		color: #fff;
 	}
 
 	// 오른쪽 위 모서리의 한 칸
@@ -304,8 +243,12 @@
 		background: none;
 		font-size: 16px;
 
+		&::before {
+			color: hsl(214, 33%, 15%);
+		}
+
 		&:hover::before {
-			color: hsl(4, 100%, 78%);
+			color: hsl(3, 65%, 48%);
 		}
 
 		&:focus-visible {

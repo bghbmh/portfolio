@@ -3,6 +3,7 @@ import React, { useState, useEffect } from 'react';
 import { useInProjects, moveTo } from '@/hooks/useInProjects';
 import Modal from '@/components/Modal';
 import ContactCard from "@/components/ContactCard";
+import ProfileCard from "@/components/ProfileCard";
 
 
 interface props {
@@ -85,13 +86,7 @@ export default function Header({ gnb }: props) {
 			{/* 헤더 전용 모달들 */}
 			{modalType === 'profile' && (
 				<Modal isOpen={!!modalType} onClose={() => setModalType(null)} type="profile">
-					<div className="modal-header" >
-						<img src="/img/common/logo.svg" />
-					</div>
-					<div className="modal-body" >
-						<img src="/img/common/me.png" className="me" />
-						UX/UI 디자이너이자 웹 퍼블리셔로, 구조 설계와 반응형 UI, 접근성 개선에 강점을 갖고 있습니다. Figma, HTML/CSS, JavaScript를 주로 사용하며, 사용자 경험 중심의 문제 해결에 집중합니다.
-					</div>
+					<ProfileCard />
 				</Modal>
 			)}
 

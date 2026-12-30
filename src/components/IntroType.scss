@@ -107,6 +107,11 @@ $line: hsl(214 33% 15% / .2);
 		font-size: inherit;
 		line-height: 1.2;
 		white-space: nowrap;
+
+		// 공통 스타일(*)이 글꼴을 고정하고 있어, 문장에 정한 글꼴을 이어받게 함
+		* {
+			font-family: inherit;
+		}
 	}
 
 	.line {

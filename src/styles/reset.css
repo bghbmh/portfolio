@@ -56,6 +56,14 @@
 
 
 
+/* 메일 주소용 장평이 넓은 영문 글꼴 (Archivo, 라이선스: public/fonts/archivo-OFL.txt) */
+@font-face {
+	font-family: "Archivo Expanded";
+	src: url("/fonts/archivo-expanded.woff2") format("woff2");
+	font-weight: 100 900;
+	font-display: swap;
+}
+
 @font-face {
 	font-family: "Paperlogy";
 	src: url(https://framerusercontent.com/assets/PE3TxXppViOn8380TU396JVj6Q.woff2);

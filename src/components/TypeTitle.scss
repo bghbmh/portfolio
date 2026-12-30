@@ -2,6 +2,14 @@
 .type-title {
 	display: block;
 	text-wrap: balance;
+
+	// 공통 스타일(*)이 글꼴을 고정하고 있어, 제목에 정한 글꼴을 이어받게 함
+	&,
+	*,
+	*::after {
+		font-family: inherit;
+	}
+
 	isolation: isolate; // 글자 칸을 글자 뒤, 배경 앞에
 }
 

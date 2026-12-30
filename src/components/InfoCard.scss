@@ -1,0 +1,301 @@
+// 박민희 · 연락처 창의 공통 조판표
+.info-card {
+	--ink: hsl(214, 33%, 15%);
+	--paper: hsl(180, 6%, 90%);
+	--value: hsl(3, 65%, 48%);
+	--line: hsl(214 33% 15% / .2);
+	--space: rgb(255 121 114 / .16);
+	--label: 44px;
+	--indent: 12px;
+
+	position: relative;
+	display: grid;
+	grid-template-columns: var(--label) minmax(0, 1fr);
+	overflow: clip;
+	background-color: var(--paper);
+	color: var(--ink);
+	word-break: keep-all;
+
+	// 라벨 칸과 내용 칸 사이의 안내선
+	&::before {
+		content: "";
+		position: absolute;
+		left: var(--label);
+		top: 0;
+		bottom: 0;
+		width: 1px;
+		background-color: var(--line);
+	}
+
+	// 목록의 분류 라벨과 같은 모양
+	.info-label {
+		display: inline-flex;
+		flex-direction: row-reverse;
+		align-items: center;
+		gap: 6px;
+		width: max-content;
+		height: max-content;
+		margin: 76px 0 0 12px;
+		writing-mode: vertical-rl;
+		text-orientation: sideways;
+		transform: rotate(180deg);
+		font-size: 13px;
+		line-height: 1;
+
+		b {
+			padding: 6px 3px;
+			border-radius: 10em;
+			background-color: var(--value);
+			color: var(--paper);
+			font-size: 12px;
+			font-weight: 400;
+		}
+	}
+
+	.info-main {
+		padding: 72px 16px 40px var(--indent);
+	}
+
+	// 값 표: 칸마다 세로 안내선
+	.info-spec {
+		grid-column: 1 / -1;
+		margin: 0;
+		border-top: 1px solid var(--line);
+		font-size: 14px;
+		line-height: 1.6;
+
+		>div {
+			padding: 14px 16px 14px calc(var(--label) + var(--indent));
+
+			&+div {
+				border-top: 1px solid var(--line);
+			}
+		}
+
+		dt {
+			color: hsl(214, 13%, 34%);
+			font-size: 13px;
+			font-weight: 400;
+		}
+
+		dd {
+			margin: 0;
+			color: var(--value);
+			font-weight: 500;
+		}
+	}
+
+	.info-links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px 28px;
+
+		a,
+		button {
+			appearance: none;
+			padding: 6px 0;
+			border: 0;
+			border-bottom: 1px solid currentColor;
+			background: none;
+			color: inherit;
+			font: inherit;
+			font-size: 15px;
+			font-weight: 500;
+			line-height: 1.3;
+			text-decoration: none;
+			cursor: pointer;
+			transition: color .2s;
+
+			&:hover {
+				color: var(--value);
+			}
+		}
+	}
+
+	a:focus-visible,
+	button:focus-visible {
+		outline: 2px solid rgb(255, 121, 114);
+		outline-offset: 4px;
+	}
+
+	@media (min-width: 768px) {
+		--label: 88px;
+		--indent: 20px;
+
+		.info-label {
+			margin: 96px 0 0 34px;
+		}
+
+		.info-main {
+			padding: 92px 56px 56px var(--indent);
+		}
+
+		.info-spec {
+			display: flex;
+			padding-left: var(--label);
+			font-size: 15px;
+
+			>div {
+				flex: 1 1 0;
+				padding: 20px 20px 24px var(--indent);
+
+				&+div {
+					border-top: 0;
+					border-left: 1px solid var(--line);
+				}
+			}
+		}
+	}
+}
+
+// 연락처: 조판
+.contact-card {
+	.mail {
+		display: block;
+		width: max-content;
+		max-width: 100%;
+		margin: 0 0 28px -.04em;
+		color: inherit;
+		font-family: "Archivo Expanded", "Pretendard Variable", sans-serif;
+		font-size: 9.2vw; // 모바일에서는 @ 앞에서 두 줄
+		line-height: 1.3;
+		text-decoration: none;
+	}
+
+	.type-title {
+		--weight: 200;
+	}
+
+	.char {
+		animation: type-title-settle .9s calc(var(--order) * 45ms + .2s) cubic-bezier(.65, 0, .35, 1) backwards;
+
+		&::before {
+			opacity: 1;
+		}
+	}
+
+	.word:first-child .char:first-child::before {
+		opacity: 0;
+	}
+
+	@media (hover: hover) {
+		.mail:hover .type-title {
+			--weight: 700;
+		}
+	}
+
+	@media (min-width: 768px) {
+		.mail {
+			margin-bottom: 40px;
+			font-size: min(5.2vw, 68px);
+		}
+
+		.type-title {
+			--weight: 100;
+		}
+
+		// 글자 칸을 창 위에서 표까지
+		.char::before {
+			inset: -200px 0;
+		}
+
+		.info-main {
+			overflow: clip;
+		}
+
+		.info-links {
+			position: relative;
+			z-index: 1;
+			width: max-content;
+			padding-right: 16px;
+			background-color: var(--paper);
+		}
+	}
+}
+
+// 박민희: 겹
+.profile-card {
+	.info-main {
+		display: grid;
+		grid-template-columns: 1fr auto;
+		align-items: end;
+		gap: 28px 24px;
+	}
+
+	.layer-name {
+		position: relative;
+		width: max-content;
+		margin: 0;
+		font-family: "Pretendard Variable", Pretendard, sans-serif;
+		font-size: min(17vw, 148px);
+		font-weight: 800;
+		letter-spacing: -.02em;
+		line-height: 1;
+	}
+
+	.layer,
+	.front {
+		display: block;
+		font-family: inherit;
+	}
+
+	.front {
+		position: relative;
+	}
+
+	.layer {
+		position: absolute;
+		inset: 0;
+		// 앞 글자가 뒤 윤곽을 가리도록 배경색으로 채움
+		color: var(--paper);
+		-webkit-text-stroke: var(--stroke, 1.2px) hsl(214 25% calc(38% + var(--depth) * 6%));
+		paint-order: stroke fill;
+		transform: translate(calc(var(--depth) * .04em), calc(var(--depth) * -.045em));
+		animation: info-layers 1.4s .3s cubic-bezier(.16, 1, .3, 1) both;
+	}
+
+	.me {
+		width: 60px;
+		filter: grayscale(1);
+		mix-blend-mode: multiply;
+	}
+
+	p {
+		grid-column: 1 / -1;
+		margin: 0;
+		font-size: 15px;
+		line-height: 1.8;
+		text-wrap: pretty;
+	}
+
+	@media (min-width: 768px) {
+		.info-main {
+			gap: 40px;
+		}
+
+		.layer-name {
+			--stroke: 2px;
+		}
+
+		.me {
+			width: 104px;
+		}
+
+		p {
+			max-width: 46em;
+			font-size: 17px;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.layer {
+			animation: none;
+		}
+	}
+}
+
+@keyframes info-layers {
+	from {
+		transform: none;
+	}
+}
