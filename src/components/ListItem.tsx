@@ -1,12 +1,12 @@
 "use client";
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import Link from "next/link";
 import { ProjectDataType } from '@/types/project.data';
 import ImageComparison from './ImageComparison';
 import TypeTitle from './TypeTitle';
 import './ListItem.scss';
 
-import Modal from '@/components/Modal';
+import { MockupViewer, ImageViewer } from './Viewer';
 
 interface Props {
 	item: ProjectDataType;
@@ -17,19 +17,11 @@ interface Props {
 
 export default function ListItem({ item, number, isOpen, onToggle }: Props) {
 	const [modalType, setModalType] = useState<'mockup' | 'zoomIn' | null>(null);
-	const [expanded, setExpanded] = useState(true);
-	const [iframeLink, setIframeLink] = useState<string>('');
-
-	useEffect(() => {
-		if (modalType === 'mockup' && item.mockup.length > 0) {
-			setIframeLink(item.mockup[0].url);
-		}
-	}, [modalType, item.mockup]);
-
+	const closeViewer = () => setModalType(null);
 
 	return (
 		<>
-			<article className={`list-item ${isOpen ? 'is-open' : ''}`}>
+			<article className={`list-item ${isOpen ? 'is-open' : ''} ${item.titleImage[0] ? '' : 'no-image'}`}>
 				<div className="list-item-label"><b data-type={item.category[0].type}>{item.category[0].name}</b><span>{item.category[1].name}</span></div>
 
 				<span className="list-item-number" aria-hidden="true">{String(number).padStart(2, '0')}</span>
@@ -83,97 +75,8 @@ export default function ListItem({ item, number, isOpen, onToggle }: Props) {
 					</div>
 				)}
 			</article>
-			{
-				modalType === 'mockup' && (
-					<>
-						{console.log("iframeLink:", iframeLink)}
-						<Modal
-							isOpen={!!modalType}
-							onClose={() => {
-								setModalType(null);
-								setExpanded(true);
-							}}
-							type="pagePreView">
-							<div className="modal-header">
-								<div className="d-flex">
-									<h5 className="modal-title">
-										<span>{item.title}</span>
-									</h5>
-									<button
-										type="button"
-										className="btn ttt"
-										aria-label="접고펼치는버튼"
-										data-on="접기"
-										data-off="펼치기"
-										onClick={() => setExpanded(prev => !prev)}
-									></button>
-								</div>
-
-								<div className={`extraInfo ${expanded ? 'expanded' : ''}`}>
-									<div className="labels">
-										{item.category.map((c, idx) => <span key={idx} className="info main" data-type={c.type}>{c.name}</span>)}
-									</div>
-									{
-										item.extraInfo.length > 0 && (
-											<dl className="extraInfo-wrap">
-												{
-													item.extraInfo.map((ei, idx) => <dd key={idx} className="info" aria-label={ei.label}>{ei.value}</dd>)
-												}
-											</dl>
-										)
-									}
-									<nav className="buttons ctrl-pagePreView">
-										{item.mockup.map((m, idx) => <button
-											key={idx}
-											type="button"
-											className="btn text-start"
-											data-link={m.url}
-											onClick={() => setIframeLink(m.url)}>{m.label}</button>)}
-									</nav>
-								</div>
-
-							</div>
-							<div className='modal-body' >
-								<iframe src={iframeLink} title="Sample" />
-							</div>
-						</Modal>
-
-					</>
-				)
-			}
-
-			{
-				modalType === 'zoomIn' && (
-					<Modal isOpen={!!modalType}
-						onClose={() => {
-							setModalType(null);
-							setExpanded(true);
-						}}
-						type="zoomIn">
-						<div className="modal-header">
-							<div className="d-flex">
-								<h5 className="modal-title d-none">
-									<span>이미지크게보기</span>
-								</h5>
-								<button
-									type="button"
-									className="btn ttt"
-									aria-label="접고펼치는버튼"
-									data-on="접기"
-									data-off="펼치기"
-									onClick={() => setExpanded(prev => !prev)}
-								></button>
-							</div>
-						</div>
-						<div className='modal-body' >
-							{item.subimage
-								.filter(Boolean).map((img, idx) => (
-									<img key={idx} src={img.url} alt={img.alt} />
-								))}
-
-						</div>
-					</Modal>)
-			}
+			{modalType === 'mockup' && <MockupViewer item={item} onClose={closeViewer} />}
+			{modalType === 'zoomIn' && <ImageViewer item={item} onClose={closeViewer} />}
 		</>
 
 	);
