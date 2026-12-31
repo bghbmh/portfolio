@@ -2048,7 +2048,7 @@
 				{
 					"id": "2",
 					"title": "UI/UX 디자인",
-					"description": "대시보드, 회원 관리, 수업 시간표"
+					"description": "관리자 웹과 회원 앱"
 				},
 				{
 					"id": "3",
@@ -2085,8 +2085,34 @@
 				"value": "2026.10 – 2026.12"
 			}
 		],
-		"titleImage": [],
-		"subimage": [],
+		"titleImage": [
+			{
+				"alt": "main.webp",
+				"name": "main.webp",
+				"size": 142708,
+				"type": "image/webp",
+				"lastModified": 1798689600000,
+				"url": "/img/motionlog/main.webp"
+			}
+		],
+		"subimage": [
+			{
+				"alt": "home.webp",
+				"name": "home.webp",
+				"size": 117984,
+				"type": "image/webp",
+				"lastModified": 1798689600000,
+				"url": "/img/motionlog/home.webp"
+			},
+			{
+				"alt": "app.webp",
+				"name": "app.webp",
+				"size": 147432,
+				"type": "image/webp",
+				"lastModified": 1798689600000,
+				"url": "/img/motionlog/app.webp"
+			}
+		],
 		"mockup": [],
 		"externalLink": [],
 		"projectNum": 1772100565046,
