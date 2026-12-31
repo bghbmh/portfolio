@@ -17,7 +17,7 @@ export default function Footer() {
 			<ContactCard dark onMailClick={handleMailClick}>
 				<div><dt>배우는 중</dt><dd>{'{ typescript, nodejs }  ⊂  beginner'}</dd></div>
 				<div className="info-end">
-					<dt>ⓒ 2026</dt>
+					<dt>ⓒ 2027</dt>
 					<dd>ㅂㅁㅎ<button type="button" className="to-top" onClick={() => moveTo('top')}>맨 위로 ↑</button></dd>
 				</div>
 			</ContactCard>
