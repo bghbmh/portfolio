@@ -1715,7 +1715,7 @@
 	},
 	{
 		"id": "bmh1772103857133",
-		"mainOpen": false,
+		"mainOpen": true,
 		"category": [
 			{
 				"type": "1",
@@ -1734,22 +1734,27 @@
 		"title": "HRD 평생교육 시스템 고도화",
 		"description": "얘도 목업파일 따로 업로드해야함",
 		"overview": {
-			"synopsis": "uxui 디자인 개선 및 디자인 가이드 작성 • React/Next.js 기반의 공통 UI 컴포넌트 설계 및 프론트엔드 스타일 가이드 구축",
+			"synopsis": "과정 개설부터 시험, 출결까지 관리하는 평생교육 관리자 시스템의 UI 재설계와 퍼블리싱",
 			"summary": [
 				{
-					"id": "6f2f17b0-7db7-411e-b316-5945eeacdc79",
-					"title": "",
-					"description": "관리자 시스템 고도화"
+					"id": "1",
+					"title": "UI 재설계",
+					"description": "오래된 관리자 화면을 최근 사용 방식에 맞게 새로 디자인"
 				},
 				{
-					"id": "773659fe-867a-46f5-a25d-8bb31421b8f8",
-					"title": "",
-					"description": "uxui 디자인 개선 및 디자인 가이드 작성"
+					"id": "2",
+					"title": "쉬운 입력",
+					"description": "자주 쓰는 선택지는 버튼으로 바로 고르고, 직접 입력은 필요할 때만"
 				},
 				{
-					"id": "52c1af7e-0262-4b0e-904a-d262073df039",
-					"title": "",
-					"description": "react/Next.js 기반의 공통 UI 컴포넌트 설계 및 프론트엔드 스타일 가이드 구축"
+					"id": "3",
+					"title": "단계별 흐름",
+					"description": "기획된 개설 단계를 화면에 풀어 현재 위치와 완료 여부를 한눈에 확인"
+				},
+				{
+					"id": "4",
+					"title": "퍼블리싱",
+					"description": "디자인 가이드, 반응형 화면, React · Next.js 공통 컴포넌트"
 				}
 			]
 		},
@@ -1822,7 +1827,7 @@
 		"startDate": "",
 		"endDate": "",
 		"member": [],
-		"registerDate": 1772103857133,
+		"registerDate": 1772104209999,
 		"modifyDate": [
 			1772103858741,
 			1772160709541,
