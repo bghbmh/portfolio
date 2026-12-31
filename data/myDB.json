@@ -1934,6 +1934,80 @@
 		]
 	},
 	{
+		"id": "bmh1772104000000",
+		"mainOpen": true,
+		"category": [
+			{
+				"type": "1",
+				"name": "웹",
+				"label": "main"
+			},
+			{
+				"type": "2",
+				"name": "고도화",
+				"label": "sub"
+			}
+		],
+		"hash": [],
+		"title": "SK AX HyDesk 고도화",
+		"description": "",
+		"overview": {
+			"synopsis": "React로 만든 업무 통합 관리 시스템 HyDesk의 화면 퍼블리싱과 UI 개선",
+			"summary": [
+				{
+					"id": "1",
+					"title": "신규 화면 마크업",
+					"description": "React 기반 업무 화면 퍼블리싱"
+				},
+				{
+					"id": "2",
+					"title": "기존 화면 UI 개선",
+					"description": "운영 중인 화면의 UI/UX 디자인과 수정"
+				},
+				{
+					"id": "3",
+					"title": "협업",
+					"description": "개발팀과 Git 기반으로 작업"
+				}
+			]
+		},
+		"imageComparison": {
+			"use": false,
+			"before": [],
+			"after": []
+		},
+		"tools": [
+			"React",
+			"html",
+			"css",
+			"Git",
+			"Sourcetree"
+		],
+		"extraInfo": [
+			{
+				"id": "1",
+				"label": "기간",
+				"value": "2026.04 – 2026.10"
+			},
+			{
+				"id": "2",
+				"label": "화면",
+				"value": "보안 규정으로 비공개"
+			}
+		],
+		"titleImage": [],
+		"subimage": [],
+		"mockup": [],
+		"externalLink": [],
+		"projectNum": 1772100565046,
+		"currentState": "complete",
+		"startDate": "",
+		"endDate": "",
+		"member": [],
+		"registerDate": 1772104000000,
+		"modifyDate": []
+	},
+	{
 		"id": "bmh1772214111893",
 		"mainOpen": false,
 		"category": [
