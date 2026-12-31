@@ -1934,6 +1934,196 @@
 		]
 	},
 	{
+		"id": "bmh1772104000000",
+		"mainOpen": true,
+		"category": [
+			{
+				"type": "1",
+				"name": "웹",
+				"label": "main"
+			},
+			{
+				"type": "2",
+				"name": "구축",
+				"label": "sub"
+			}
+		],
+		"hash": [
+			"디자인",
+			"마크업"
+		],
+		"title": "사내 업무 통합 관리 시스템 고도화",
+		"description": "",
+		"overview": {
+			"synopsis": "SK AX_HyDesk 업무 통합 관리 고도화\nReact로 만든 대기업 사내 업무 시스템의 화면 퍼블리싱과 UI 개선",
+			"summary": [
+				{
+					"id": "1",
+					"title": "신규 화면 마크업",
+					"description": "React 기반 업무 화면 퍼블리싱"
+				},
+				{
+					"id": "2",
+					"title": "기존 화면 UI 개선",
+					"description": "운영 중인 화면의 UI/UX 디자인과 수정"
+				},
+				{
+					"id": "3",
+					"title": "협업",
+					"description": "Git 기반으로 작업"
+				}
+			]
+		},
+		"imageComparison": {
+			"use": false,
+			"before": [],
+			"after": []
+		},
+		"tools": [
+			"React",
+			"html",
+			"css",
+			"XD",
+			"Git",
+			"Sourcetree"
+		],
+		"extraInfo": [
+			{
+				"id": "0",
+				"label": "작업",
+				"value": "마크업, 디자인"
+			},
+			{
+				"id": "1",
+				"label": "기간",
+				"value": "2026.04 – 2026.10"
+			},
+			{
+				"id": "2",
+				"label": "화면",
+				"value": "보안 규정으로 비공개"
+			}
+		],
+		"titleImage": [],
+		"subimage": [],
+		"mockup": [],
+		"externalLink": [],
+		"projectNum": 1772100565046,
+		"currentState": "complete",
+		"startDate": "",
+		"endDate": "",
+		"member": [],
+		"registerDate": 1772104210000,
+		"modifyDate": []
+	},
+	{
+		"id": "bmh1772104209000",
+		"mainOpen": true,
+		"category": [
+			{
+				"type": "1",
+				"name": "웹",
+				"label": "main"
+			},
+			{
+				"type": "2",
+				"name": "구축",
+				"label": "sub"
+			}
+		],
+		"hash": [
+			"기획",
+			"디자인"
+		],
+		"title": "모션로그 회원관리 솔루션",
+		"description": "",
+		"overview": {
+			"synopsis": "출시를 준비 중인 필라테스 · 요가 · 회복운동 센터 회원관리 솔루션의 화면설계와 UI/UX 디자인",
+			"summary": [
+				{
+					"id": "1",
+					"title": "화면설계",
+					"description": "메뉴 구조와 화면 흐름, 화면별 기능과 상태 정의"
+				},
+				{
+					"id": "2",
+					"title": "UI/UX 디자인",
+					"description": "관리자 웹과 회원 앱"
+				},
+				{
+					"id": "3",
+					"title": "스타일 정리",
+					"description": "색상과 공통 컴포넌트"
+				},
+				{
+					"id": "4",
+					"title": "목업",
+					"description": "AI로 HTML 초안을 만든 뒤 수정 · 보완"
+				}
+			]
+		},
+		"imageComparison": {
+			"use": false,
+			"before": [],
+			"after": []
+		},
+		"tools": [
+			"Figma",
+			"Claude",
+			"html",
+			"css"
+		],
+		"extraInfo": [
+			{
+				"id": "0",
+				"label": "작업",
+				"value": "기획(화면설계), 디자인"
+			},
+			{
+				"id": "1",
+				"label": "기간",
+				"value": "2026.10 – 2026.12"
+			}
+		],
+		"titleImage": [
+			{
+				"alt": "main.webp",
+				"name": "main.webp",
+				"size": 142708,
+				"type": "image/webp",
+				"lastModified": 1798689600000,
+				"url": "/img/motionlog/main.webp"
+			}
+		],
+		"subimage": [
+			{
+				"alt": "home.webp",
+				"name": "home.webp",
+				"size": 117984,
+				"type": "image/webp",
+				"lastModified": 1798689600000,
+				"url": "/img/motionlog/home.webp"
+			},
+			{
+				"alt": "app.webp",
+				"name": "app.webp",
+				"size": 147432,
+				"type": "image/webp",
+				"lastModified": 1798689600000,
+				"url": "/img/motionlog/app.webp"
+			}
+		],
+		"mockup": [],
+		"externalLink": [],
+		"projectNum": 1772100565046,
+		"currentState": "complete",
+		"startDate": "",
+		"endDate": "",
+		"member": [],
+		"registerDate": 1772104211000,
+		"modifyDate": []
+	},
+	{
 		"id": "bmh1772214111893",
 		"mainOpen": false,
 		"category": [
