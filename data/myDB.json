@@ -1949,10 +1949,10 @@
 			}
 		],
 		"hash": [],
-		"title": "SK AX HyDesk 고도화",
+		"title": "사내 업무 통합 관리 시스템 고도화",
 		"description": "",
 		"overview": {
-			"synopsis": "React로 만든 업무 통합 관리 시스템 HyDesk의 화면 퍼블리싱과 UI 개선",
+			"synopsis": "SK AX_HyDesk 업무 통합 관리 고도화\nReact로 만든 대기업 사내 업무 시스템의 화면 퍼블리싱과 UI 개선",
 			"summary": [
 				{
 					"id": "1",
@@ -1967,7 +1967,7 @@
 				{
 					"id": "3",
 					"title": "협업",
-					"description": "개발팀과 Git 기반으로 작업"
+					"description": "Git 기반으로 작업"
 				}
 			]
 		},

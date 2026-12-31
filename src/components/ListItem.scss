@@ -218,6 +218,7 @@
 		margin: 0 0 20px;
 		color: hsl(210, 22%, 88%);
 		text-wrap: pretty;
+		white-space: pre-line; // 데이터의 줄바꿈 표시
 	}
 
 	.summary {
